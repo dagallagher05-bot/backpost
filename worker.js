@@ -54,13 +54,13 @@ export default {
         await env.DB.prepare(
           "INSERT OR IGNORE INTO answers (day, pid, qid, entry, pts, wrong, ms, skip, country) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)"
         )
-          .bind(day, pid, qid, str(b.entry, 120), int(b.pts, 0, 100), JSON.stringify(wrong), int(b.ms, 0, 60000), b.skip ? 1 : 0, country)
+          .bind(day, pid, qid, str(b.entry, 120), int(b.pts, 0, 150), JSON.stringify(wrong), int(b.ms, 0, 60000), b.skip ? 1 : 0, country)
           .run();
       } else if (url.pathname === "/api/play") {
         await env.DB.prepare(
           "INSERT OR IGNORE INTO plays (day, pid, score, correct, country) VALUES (?, ?, ?, ?, ?)"
         )
-          .bind(day, pid, int(b.score, 0, 700), int(b.correct, 0, 7), country)
+          .bind(day, pid, int(b.score, 0, 1050), int(b.correct, 0, 7), country)
           .run();
       } else if (url.pathname === "/api/report") {
         const answers = Array.isArray(b.answers) ? b.answers.slice(0, 15).map((x) => str(x, 60)).filter(Boolean) : [];
