@@ -264,6 +264,9 @@ input{font-weight:600;letter-spacing:.5px}
 @media (max-height:740px){#home{top:max(5vh,calc(env(safe-area-inset-top,0px) + 12px))!important}#home .lg{width:48px;height:48px;margin-bottom:2px}#home>p.pnl:first-of-type{font-size:17px!important;margin:12px 0 6px!important}#home #hd{margin-bottom:10px!important}#home button{margin-top:9px;padding:11px 14px}}
 button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 0!important;padding:7px 12px!important;font:600 16px var(--body)!important;text-transform:none!important;letter-spacing:0!important}
 #msg{color:#ffb4a8}
+.sco h3{font:700 13px var(--disp);letter-spacing:1px;color:var(--gold);margin:16px 0 6px}.sco .arch{font:700 20px var(--disp);text-align:center;margin:6px 0 2px}.sco .sub{text-align:center;opacity:.8;margin:0 0 6px;font-size:15px}
+.sco .row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:15px}.sco .row span{flex:0 0 42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sco .row i{display:block;height:10px;border-radius:3px;background:var(--gold);min-width:3px}.sco .row b{margin-left:auto;font-weight:700;font-size:14px}
+.sco .bar{flex:1;background:#2a3550;border-radius:3px}.sco .early{background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.35);border-radius:8px;padding:10px;margin:8px 0;font-size:15px}.sco .rare{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:15px}.sco .rare em{font-style:normal;font-weight:700}
 </style>
 </head>
 <body>
@@ -279,7 +282,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
  <p id="hd" class="pnl" style="margin:0 0 14px;font-size:16px;padding:6px 12px"></p>
  <div style="max-width:320px;width:100%">
   <button id="play">Kick off</button>
-  <div style="display:flex;gap:8px"><button class="g" id="how">How to play</button><button class="g" id="st">Stats</button></div>
+  <div style="display:flex;gap:8px"><button class="g" id="how">How to play</button><button class="g" id="st">Stats</button><button class="g" id="sct">Scout</button></div>
   <p id="stk" style="text-align:center;text-shadow:0 2px 6px #000"></p><button class="s" id="chl" style="display:block;margin:0 auto;text-shadow:0 2px 6px #000">Got a friend's challenge code?</button>
   <p class="pv" style="text-align:center;font-size:13px;margin:6px 0 0"><a href="/how-to-play" style="color:#fff">How to play</a> · <a href="/privacy" style="color:#fff">Privacy</a> · <a href="/terms" style="color:#fff">Terms</a></p>
  </div>
@@ -991,7 +994,7 @@ async function submit(txt,timeout){if(busy||(inflight&&!timeout))return;
  var p=hit?hit.p:0;
  busy=true;tmOn=false;clearInterval(tick);tone(520,.08,"square",.04);
  if(!hit){if(ONLINE){var lk=await post("/api/lock",{qid:q.id,tries:tries.slice(0,15),ms:S.cur.start?Date.now()-S.cur.start:null,skip:timeout===2?1:0});ex=lk&&lk.ex}else{var best=q.e.filter(function(e){return e.p>=70});ex=best.length?best[Math.floor(rnd(DN+i)*best.length)].n:null}}
- S.cur.res.push({p:p,n:hit?hit.n:"",id:i,q:q.q});S.log=S.log||[];S.log.push({d:day,s:q.s[1],t:q.t||q.type||"",df:q.d||0,p:p});if(S.log.length>3000)S.log=S.log.slice(-3000);S.cur.start=0;save();$("in").disabled=true;
+ S.cur.res.push({p:p,n:hit?hit.n:"",id:i,q:q.q});S.log=S.log||[];S.log.push({d:day,s:q.s[1],t:q.t||q.type||"",df:q.d||0,p:p,n:hit?hit.n:""});if(S.log.length>3000)S.log=S.log.slice(-3000);S.cur.start=0;save();$("in").disabled=true;
  show(["rev","top"]);$("rev").innerHTML='<div class="big">…</div>';await sleep(450);
  var tn=TN[p],h="",extra="";
  if(hit){h='<canvas class="ic" width="16" height="16" data-e="'+IC[p]+'"></canvas><div class="rv-ans">'+esc(hit.n)+'</div><div class="rv-tier">'+tn[0]+'</div><div class="rv-pts">+'+p+' PTS</div>';
@@ -1094,7 +1097,29 @@ $("how").onclick=function(){
  '<h3>Good to know</h3><ul><li>Answers cover results up to the end of 2026.</li><li>For now, how rare an answer is comes from our own estimate (titles, caps, goals and so on). Once enough people play, points will come from what players actually answer.</li><li>BACK POST is an independent game. It is not affiliated with, or endorsed by, any league, club, governing body or player.</li><li><a href="/privacy" style="color:#fff">Privacy</a> · <a href="/terms" style="color:#fff">Terms</a></li><li>If a right answer gets rejected, tap <b>I think my answer was right</b> after the question.</li></ul></div>')};
 $("st").onclick=function(){var s=S.stats,H=S.hist||{},d=[],i,t=Date.parse(day);for(i=6;i>=0;i--)d.push(new Date(t-i*864e5).toISOString().slice(0,10));var vals=d.map(function(k){return H[k]}),done=vals.filter(function(v){return v!=null}),avg=done.length?Math.round(done.reduce(function(a,b){return a+b},0)/done.length):0;
  var bars='<div class="hist">'+d.map(function(k,i){var v=vals[i];return'<div><i style="height:'+(v!=null?Math.max(4,Math.round(v/1050*100)):2)+'px;background:'+(v!=null?'var(--gold)':'#2a3550')+'"></i><small>'+(v!=null?v:"-")+'</small></div>'}).join("")+'</div>';
- modal("<b>Stats</b><div class=\"gr\"><div><span>"+s.played+"</span>played</div><div><span>"+s.best+"</span>best</div><div><span>"+s.streak+"</span>streak</div><div><span>"+avg+"</span>7-day avg</div></div><p style=\"margin:12px 0 4px\">Last 7 days</p>"+(done.length?bars:"<p style=\"opacity:.7;margin:0 0 8px\">Play today's seven to start your history.</p>")+"<p style=\"margin:14px 0 0;font-size:15px;opacity:.85\">Sharing anonymous answers helps us work out how rare each answer is. No names, emails or tracking across days. <a href=\"/privacy\" style=\"color:#fff\">Privacy</a></p><button class=\"g\" id=\"shr\">"+(S.noshare?"Answer sharing: off":"Answer sharing: on")+"</button>");$("shr").onclick=function(){S.noshare=!S.noshare;save();this.textContent=S.noshare?"Answer sharing: off":"Answer sharing: on"};};
+ modal("<b>Stats</b><div class=\"gr\"><div><span>"+s.played+"</span>played</div><div><span>"+s.best+"</span>best</div><div><span>"+s.streak+"</span>streak</div><div><span>"+avg+"</span>7-day avg</div></div><p style=\"margin:12px 0 4px\">Last 7 days</p>"+(done.length?bars:"<p style=\"opacity:.7;margin:0 0 8px\">Play today's seven to start your history.</p>")+"<p style=\"margin:14px 0 0;font-size:15px;opacity:.85\">Sharing anonymous answers helps us work out how rare each answer is. No names, emails or tracking across days. <a href=\"/privacy\" style=\"color:#fff\">Privacy</a></p><button class=\"g\" id=\"shr\">"+(S.noshare?"Answer sharing: off":"Answer sharing: on")+"</button><button class=\"g\" id=\"sc2\">Open your Scout</button>");$("sc2").onclick=scout;$("shr").onclick=function(){S.noshare=!S.noshare;save();this.textContent=S.noshare?"Answer sharing: off":"Answer sharing: on"};};
+
+var SG={"GAELIC FOOTBALL":"GAA","HURLING":"GAA","FORMULA 1":"MOTORSPORT","OLYMPIC HISTORY":"OLYMPICS","SPORT":"GENERAL","SPORTS FILMS":"FILM & TV","DOCUMENTARIES":"FILM & TV","STICK SPORTS":"GENERAL","BIG EVENTS":"GENERAL","COMBAT SPORTS":"BOXING & FIGHTING","BOXING":"BOXING & FIGHTING","MMA":"BOXING & FIGHTING"};
+var ARCH={"FOOTBALL":"The Football Purist","GAA":"The Croke Park Regular","RUGBY":"The Front Row Brain","TENNIS":"The Centre Court Sage","GOLF":"The Clubhouse Oracle","MOTORSPORT":"The Pit Wall Strategist","CRICKET":"The Long Room Scholar","HORSE RACING":"The Form Book Reader","BOXING & FIGHTING":"The Ringside Judge","BASKETBALL":"The Courtside Scout","AMERICAN FOOTBALL":"The Gridiron Analyst","ATHLETICS":"The Trackside Statistician","OLYMPICS":"The Five Rings Fanatic","CYCLING":"The Peloton Watcher","SNOOKER":"The Baize Expert","DARTS":"The Oche Oracle","FILM & TV":"The Sports Film Buff","GENERAL":"The Pub Quiz Captain"};
+function scout(){var L=(S.log||[]).filter(function(x){return x&&x.s}),n=L.length,G={},T={},tot=0,hit=0;
+ function cap(w){if(/^(GAA|MMA|NFL|NBA|F1)$/.test(w))return w;return w.toLowerCase().replace(/(^|[\s&])\w/g,function(c){return c.toUpperCase()})}
+ L.forEach(function(x){var g=SG[x.s]||x.s;G[g]=G[g]||{q:0,p:0,h:0};G[g].q++;G[g].p+=x.p;if(x.p)G[g].h++;var t=x.t==="history"?"History":"General";T[t]=T[t]||{q:0,p:0,h:0};T[t].q++;T[t].p+=x.p;if(x.p)T[t].h++;tot+=x.p;if(x.p)hit++});
+ var rows=Object.keys(G).map(function(k){var g=G[k];return{k:k,q:g.q,avg:g.p/g.q,hr:g.h/g.q}}),min=n>=35?3:2,ranked=rows.filter(function(r){return r.q>=min}).sort(function(a,b){return b.avg-a.avg||b.q-a.q});
+ var h='<div class="sco"><b>Your Scout</b>';
+ if(!n){modal(h+'<p class="sub" style="margin-top:12px">Play today\'s seven and your Scout starts building a picture of what you know.</p></div>');return}
+ var best=ranked[0],arch=n<21?"Still being scouted":(best&&best.avg>=20&&ranked.length>2&&best.avg>ranked[ranked.length-1].avg*1.6?ARCH[best.k]||"The "+cap(best.k)+" Specialist":"The All-Rounder");
+ h+='<p class="arch">'+esc(arch)+'</p><p class="sub">'+n+' question'+(n==1?'':'s')+' scouted · '+Math.round(hit/n*100)+'% answered · '+Math.round(tot/n)+' pts a question</p>';
+ if(n<21)h+='<div class="early"><b>Early days.</b> Your Scout needs about 3 days of games (21 questions) before it can say much. '+(21-n)+' to go.</div>';
+ function bar(r){var w=Math.round(Math.min(1,r.avg/80)*100);return'<div class="row"><span>'+esc(cap(r.k))+'</span><div class="bar"><i style="width:'+w+'%"></i></div><b>'+Math.round(r.avg)+'</b></div>'}
+ if(ranked.length){h+='<h3>Strongest</h3>'+ranked.slice(0,3).map(bar).join("");if(ranked.length>=5)h+='<h3>Room to grow</h3>'+ranked.slice(-2).reverse().map(bar).join("");h+='<p style="opacity:.6;font-size:13px;margin:4px 0 0">Average points per question. A sport shows once you have had '+min+' questions on it.</p>'}
+ if(T.History&&T.General&&T.History.q>=3&&T.General.q>=3){var a=T.History.p/T.History.q,b=T.General.p/T.General.q;h+='<h3>Style</h3><p style="margin:0;font-size:15px">'+(Math.abs(a-b)<6?'Even split: you are as good on results and records as on general sport knowledge.':a>b?'Record keeper: you score more on results and history ('+Math.round(a)+' a question) than general knowledge ('+Math.round(b)+').':'Broad knowledge: you score more on general sport ('+Math.round(b)+' a question) than results and history ('+Math.round(a)+').')+'</p>'}
+ var rare=L.filter(function(x){return x.p>=45&&x.n}).sort(function(a,b){return b.p-a.p||(b.d>a.d?1:-1)}),seen={};rare=rare.filter(function(x){if(seen[x.n])return 0;return seen[x.n]=1}).slice(0,5);
+ if(rare.length)h+='<h3>Rarest answers</h3>'+rare.map(function(x){return'<div class="rare"><em>'+esc(x.n)+'</em><span style="color:'+TN[x.p][1]+'">'+TN[x.p][0]+' · '+x.p+'</span></div>'}).join("");
+ var mk=day.slice(0,7),M=L.filter(function(x){return x.d&&x.d.slice(0,7)===mk});
+ if(M.length){var md={},mg={};M.forEach(function(x){md[x.d]=(md[x.d]||0)+x.p;var g=SG[x.s]||x.s;mg[g]=(mg[g]||0)+x.p});var days=Object.keys(md),bd=days.sort(function(a,b){return md[b]-md[a]})[0],tg=Object.keys(mg).sort(function(a,b){return mg[b]-mg[a]})[0],mn=new Date(day+"T12:00:00Z").toLocaleDateString("en-GB",{month:"long",timeZone:"UTC"});
+  h+='<h3>'+esc(mn)+' report</h3><div class="gr"><div><span>'+days.length+'</span>days</div><div><span>'+(M.reduce(function(a,b){return a+b.p},0)*10).toLocaleString("en-GB")+'</span>metres</div><div><span>'+md[bd]+'</span>best day</div><div><span style="font-size:13px;line-height:22px">'+esc(cap(tg))+'</span>top sport</div></div>'}
+ h+='<p style="opacity:.6;font-size:13px;margin:14px 0 0">Your Scout lives on this device only. Clearing your browser data resets it.</p></div>';modal(h)}
+$("sct").onclick=scout;
 $("go").onclick=function(){submit($("in").value)};$("skip").onclick=function(){submit("",2)};
 $("in").onkeydown=function(e){if(e.key==="Enter")submit($("in").value)};
 $("rev").onclick=function(){ff=true};
