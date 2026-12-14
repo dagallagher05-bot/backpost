@@ -4,11 +4,13 @@
   "private": true,
   "description": "BACK POST: the daily sports rarity game",
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "db:setup": "wrangler d1 execute backpost-db --remote --file=./schema.sql"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
-  }
+  },
+  "type": "module"
 }

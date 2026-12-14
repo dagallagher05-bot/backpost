@@ -1,46 +1,57 @@
--- BACK POST database (Cloudflare D1)
--- Paste this whole file into the D1 console once, or run:
---   npx wrangler d1 execute backpost-db --remote --file=./schema.sql
+-- BACK POST database (Cloudflare D1, Western Europe).
+-- No names, emails or IP addresses are stored. "pid" is a random ID that changes every day.
 
--- One row per player per question per day. This is where real rarity comes from.
+-- One locked answer (or miss) per player per question per day.
 CREATE TABLE IF NOT EXISTS answers (
-  id       INTEGER PRIMARY KEY AUTOINCREMENT,
-  day      TEXT NOT NULL,              -- player's local date, YYYY-MM-DD
-  pid      TEXT NOT NULL,              -- anonymous player ID (random, stored in their browser)
-  qid      TEXT NOT NULL,              -- question ID
-  entry    TEXT,                       -- the answer that was accepted, or NULL for a miss
-  pts      INTEGER,                    -- points awarded
-  wrong    TEXT,                       -- JSON list of rejected guesses (useful for missing aliases)
-  ms       INTEGER,                    -- time taken in milliseconds
-  skip     INTEGER DEFAULT 0,          -- 1 if the player pressed Skip
-  country  TEXT,                       -- two-letter country code from Cloudflare, no IP stored
-  created  TEXT DEFAULT (datetime('now')),
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  day     TEXT NOT NULL,            -- YYYY-MM-DD (UK/Irish date)
+  pid     TEXT NOT NULL,            -- today's random player ID
+  qid     TEXT NOT NULL,            -- question id
+  entry   TEXT,                     -- canonical answer accepted by the server (NULL = miss)
+  pts     INTEGER NOT NULL DEFAULT 0,
+  wrong   TEXT,                     -- JSON list of guesses that did not count
+  ms      INTEGER,                  -- time taken
+  skip    INTEGER NOT NULL DEFAULT 0,
+  country TEXT,
+  created TEXT NOT NULL DEFAULT (datetime('now')),
   UNIQUE (day, pid, qid)
 );
-CREATE INDEX IF NOT EXISTS answers_day_q ON answers (day, qid);
-CREATE INDEX IF NOT EXISTS answers_q_entry ON answers (qid, entry);
+CREATE INDEX IF NOT EXISTS answers_q ON answers (qid, entry);
+CREATE INDEX IF NOT EXISTS answers_day ON answers (day);
 
--- One row per player per finished day. Powers "better than X% of players" later.
+-- One finished day per player. Score is worked out by the server.
 CREATE TABLE IF NOT EXISTS plays (
-  day      TEXT NOT NULL,
-  pid      TEXT NOT NULL,
-  score    INTEGER,
-  correct  INTEGER,
-  country  TEXT,
-  created  TEXT DEFAULT (datetime('now')),
-  PRIMARY KEY (day, pid)
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  day       TEXT NOT NULL,
+  pid       TEXT NOT NULL,
+  score     INTEGER NOT NULL,
+  correct   INTEGER NOT NULL,
+  answered  INTEGER NOT NULL,
+  first_day TEXT,                   -- date of this player's first ever game (for retention, no tracking)
+  country   TEXT,
+  created   TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (day, pid)
 );
-CREATE INDEX IF NOT EXISTS plays_day_score ON plays (day, score);
+CREATE INDEX IF NOT EXISTS plays_day ON plays (day);
 
--- Correct answers the game rejected, for you to review.
+-- "I think my answer was right"
 CREATE TABLE IF NOT EXISTS reports (
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
-  day      TEXT,
+  day      TEXT NOT NULL,
   pid      TEXT,
   qid      TEXT,
   question TEXT,
-  answers  TEXT,                       -- JSON list of what they typed
+  answers  TEXT,
   country  TEXT,
-  status   TEXT DEFAULT 'new',         -- new, accepted, rejected
-  created  TEXT DEFAULT (datetime('now'))
+  status   TEXT NOT NULL DEFAULT 'new',   -- new / added / dismissed
+  created  TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- Anonymous daily counters: shares, Home Screen prompt etc.
+CREATE TABLE IF NOT EXISTS events (
+  day  TEXT NOT NULL,
+  name TEXT NOT NULL,
+  src  TEXT NOT NULL DEFAULT '',
+  n    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, name, src)
 );

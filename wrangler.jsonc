@@ -3,17 +3,24 @@
   "name": "backpost",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
+  // Checks questions/*.csv, runs the answer tests and bundles the questions.
+  // A problem in the spreadsheets stops the deploy, so a mistake never goes live.
+  "build": { "command": "node scripts/build.mjs" },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": ["/api/*"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "backpost-db",
-      "database_id": "3332f952-1c19-4f3e-960b-a12e3a9babe4"
+      "database_name": "backpost-eu",
+      "database_id": "43522147-7af9-45ac-a97d-8997a12f015f"
     }
   ],
+  // Daily check at 06:00 UTC that questions are not running out.
+  "triggers": { "crons": ["0 6 * * *"] },
   "observability": { "enabled": true }
 }
