@@ -12,8 +12,7 @@
     {
       "binding": "DB",
       "database_name": "backpost-db",
-      // Step 3 of the guide: replace this with your database ID from the Cloudflare dashboard
-      "database_id": "PASTE-YOUR-DATABASE-ID-HERE"
+      "database_id": "3332f952-1c19-4f3e-960b-a12e3a9babe4"
     }
   ],
   "observability": { "enabled": true }
