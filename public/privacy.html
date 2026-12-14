@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="description" content="How BACK POST handles data: no accounts, no tracking cookies, progress saved on your device.">
+<link rel="canonical" href="https://backpost.io/privacy">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -24,7 +26,7 @@ nav{margin-top:40px;display:flex;gap:18px}
 <body>
 <main>
 <h1>Privacy</h1>
-<p>Last updated: 14 December 2026</p>
+<p>Last updated: 15 December 2026</p>
 
 <h2>The short version</h2>
 <ul>
@@ -41,6 +43,7 @@ nav{margin-top:40px;display:flex;gap:18px}
 <table>
 <tr><th>Item</th><th>Why</th><th>How long</th></tr>
 <tr><td>Game progress, streak, stats and settings (browser storage)</td><td>So the game works and remembers where you are. This is needed for the service you asked for.</td><td>Until you clear your browser data</td></tr>
+<tr><td>League memberships: the league, your nickname and your secret key (only if you join a league)</td><td>So you can see your league tables.</td><td>Until you leave the league or clear your browser data</td></tr>
 <tr><td>Your answer history by sport and your first game date (browser storage)</td><td>To show your own statistics. It stays on your device.</td><td>Until you clear your browser data</td></tr>
 <tr><td>A random ID for today's game (browser storage)</td><td>So we count each player's answers for a question only once. It is replaced with a new random ID every day, so it cannot be used to follow you from one day to the next.</td><td>One day</td></tr>
 </table>
@@ -60,6 +63,16 @@ nav{margin-top:40px;display:flex;gap:18px}
 <p>We use this only to run and improve BACK POST: working out how rare answers are, showing anonymous statistics such as how other players did, fixing questions and adding answers we missed. We never try to identify you.</p>
 <p>If you turn answer sharing off under <b>Stats</b>, your guesses are still checked so you can play, but nothing is stored.</p>
 
+<h2>Private leagues (only if you use them)</h2>
+<p>Leagues are optional. If you make or join one, we store:</p>
+<ul>
+<li>the league's name and invite code,</li>
+<li>the nickname you choose for that league (please don't use your full name),</li>
+<li>a scrambled (hashed) copy of a secret key that stays on your device and proves you are that member,</li>
+<li>your score and number of correct answers for each day you finish, worked out by our server.</li>
+</ul>
+<p>Only people with your league's invite code can join, and only members can see the table. Members see each other's nicknames and scores, never anyone's answers. Your league scores are linked to your nickname across days, so unlike the rest of the game, a league table does follow your scores over time. Anyone you give the "use on another device" link to can play as you in that league, so keep it to yourself.</p>
+<p>When you leave a league, your nickname and your scores in it are deleted straight away. A league with no members left is deleted. With answer sharing off, your scores are not sent to leagues.</p>
 <h2>Our legal basis</h2>
 <p>Under UK GDPR and EU GDPR, we rely on our legitimate interests in running, improving and keeping the game secure. We keep the data to a minimum, it is not linked to anyone's identity, and you can opt out at any time. Storing progress on your device is strictly necessary to provide the game. The anonymous answer data is used only for statistics to improve the game, and you are told about it here and can switch it off.</p>
 
@@ -69,6 +82,7 @@ nav{margin-top:40px;display:flex;gap:18px}
 
 <h2>How long we keep it</h2>
 <ul>
+<li>League names, nicknames and league scores: until you leave the league, or 12 months after the league was last played, whichever is sooner.</li>
 <li>Answer and score data: up to 24 months, then deleted or reduced to totals that cannot relate to any player.</li>
 <li>Reported answers: up to 12 months.</li>
 <li>Our error logs: a few days.</li>

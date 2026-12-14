@@ -1,3 +1,4 @@
+/*MATCH*/
 // BACK POST answer matching. Shared by the server (src/worker.js), the tests
 // (tests/match.test.mjs) and the offline preview copy inside public/index.html.
 // Keep it dependency-free plain JavaScript.
@@ -19,6 +20,48 @@ function norm(s) {
 }
 function squash(s) { return s.replace(/ /g, ""); }
 
+// ---- equivalent names -------------------------------------------------------
+// Common other names for the same thing. If an answer (or one of its aliases)
+// matches one of these, every other name in the group is accepted too.
+// Only add names that can never mean something different in a sports quiz.
+var EQUIV = [
+  ["usa", "us", "united states", "united states of america", "america", "team usa"],
+  ["great britain", "gb", "team gb", "britain", "uk", "united kingdom"],
+  ["netherlands", "holland", "the netherlands"],
+  ["ivory coast", "cote divoire"],
+  ["south korea", "korea republic", "republic of korea"],
+  ["north korea", "korea dpr", "dpr korea"],
+  ["czech republic", "czechia"],
+  ["turkey", "turkiye"],
+  ["republic of ireland", "ireland", "roi", "eire"],
+  ["dr congo", "drc", "democratic republic of the congo", "congo dr"],
+  ["soviet union", "ussr"],
+  ["west germany", "frg"],
+  ["east germany", "gdr"],
+  ["bosnia and herzegovina", "bosnia"],
+  ["new zealand", "nz"],
+  ["south africa", "rsa"],
+  ["uae", "united arab emirates"],
+  ["manchester united", "man united", "man u", "man utd", "manchester utd", "mufc"],
+  ["manchester city", "man city", "mcfc"],
+  ["tottenham hotspur", "tottenham", "spurs", "thfc"],
+  ["wolverhampton wanderers", "wolves"],
+  ["paris saint germain", "psg", "paris sg"],
+  ["bayern munich", "bayern", "bayern munchen", "fc bayern"],
+  ["inter milan", "inter", "internazionale"],
+  ["ac milan", "milan"],
+  ["borussia dortmund", "dortmund", "bvb"],
+  ["borussia monchengladbach", "gladbach", "monchengladbach"],
+  ["atletico madrid", "atletico", "atleti"],
+  ["west ham united", "west ham"],
+  ["newcastle united", "newcastle"],
+  ["brighton and hove albion", "brighton"],
+  ["queens park rangers", "qpr"],
+  ["west bromwich albion", "west brom", "wba"]
+];
+var EQ = Object.create(null);
+EQUIV.forEach(function (grp) { grp.forEach(function (nm) { EQ[norm(nm)] = grp; }); });
+
 // Typos allowed for a guess of this length (letters only, spaces removed).
 function tolerance(len) { return len < 5 ? 0 : len <= 8 ? 1 : 2; }
 
@@ -31,7 +74,9 @@ function prepare(q) {
     String(q.a[tier]).split(";").forEach(function (raw) {
       raw = raw.trim(); if (!raw) return;
       var names = raw.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
-      var e = { n: names[0], p: +tier, keys: [] };
+      var e = { n: names[0], p: +tier, keys: [], own: [] };
+      names.forEach(function (nm) { var k = norm(nm); if (k) e.own.push(k, squash(k)); });
+      names.slice().forEach(function (nm) { var grp = EQ[norm(nm)]; if (grp) grp.forEach(function (x) { if (names.indexOf(x) < 0) names.push(x); }); });
       names.forEach(function (nm) {
         var k = norm(nm); if (!k) return;
         [k, squash(k)].forEach(function (kk) {
@@ -43,6 +88,12 @@ function prepare(q) {
       e.last = parts.length > 1 ? parts[parts.length - 1] : null;
       entries.push(e);
     });
+  });
+  // An equivalent name never overrides a name another answer lists itself
+  // (e.g. "Ireland" when a question has both "Ireland" and "Northern Ireland").
+  Object.keys(byKey).forEach(function (k) {
+    var own = byKey[k].filter(function (e) { return e.own.indexOf(k) > -1; });
+    if (own.length && own.length < byKey[k].length) byKey[k] = own;
   });
   var near = String(q.near || "").split(";").map(function (x) { return squash(norm(x)); }).filter(Boolean);
   q._p = { entries: entries, byKey: byKey, near: near };
@@ -153,4 +204,5 @@ function suggest(q, raw, universe) {
 
 function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
+/*/MATCH*/
 export { norm, squash, dl, prepare, buildUniverse, match, suggest, tolerance };

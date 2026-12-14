@@ -5,9 +5,11 @@
   "description": "BACK POST: the daily sports rarity game",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node tests/rarity.test.mjs",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test:api": "node tests/api.test.mjs",
+    "test:e2e": "node tests/e2e/leagues.mjs && node tests/e2e/game.mjs"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

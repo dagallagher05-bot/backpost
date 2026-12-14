@@ -43,6 +43,23 @@ Rules the checker enforces: 7 questions per date, no repeated dates, every id ex
 
 Run the checks yourself: `npm install`, then `npm run build`.
 
+## Database changes for leagues (one-time, before this version goes live)
+The leagues need three new tables. They are in `schema.sql` (safe to run again: it only adds what is missing):
+
+    npx wrangler d1 execute backpost-eu --remote --file schema.sql
+
+## Tests
+- `npm test`: question spreadsheets, answer matching (about 12,900 checks) and the rarity script. Runs on every deploy.
+- `node tests/days.test.mjs`: midnight reset in GMT and BST, the 3-hour grace period, every scheduled day has 7 questions.
+- With `npx wrangler dev` running locally (after `npx wrangler d1 execute backpost-eu --local --file schema.sql`):
+  - `node tests/api.test.mjs`: server and security checks (forged scores, wrong league secrets, foreign sites, oversized requests, closed days).
+  - `node tests/e2e/game.mjs` and `node tests/e2e/leagues.mjs`: browser tests on phone, tablet and desktop sizes (need Playwright; set `AXE=path/to/axe.min.js` for accessibility checks).
+- Never point the API or browser tests at the live site: they create test answers and leagues.
+
+## Analytics and real rarity
+- `scripts/stats.sql`: ready-made read-only queries (players per day, completion, return rate, shares, question health, common wrong guesses, reports, leagues).
+- `scripts/rarity.mjs`: once a question has 200+ right answers, suggests new tiers from what players actually answered. It only writes a report; you move answers in `questions/bank.csv` yourself.
+
 ## Useful links
 
 - Health check (days of questions left): `/api/health`

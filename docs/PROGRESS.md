@@ -1,0 +1,56 @@
+# BACK POST launch-prep progress log
+
+Branch: `launch-prep` (local only, not pushed). Started 14 Dec 2026, 23:10.
+
+## P1 Core game
+- Baseline end-to-end run against `wrangler dev` (local D1): 7 questions, typo -> "Did you mean", ambiguous -> "Which one?", skip shows an example, client and server score agree, no console errors. PASS.
+
+## P2 The Gaffer branding
+- BLOCKED: no Gaffer artwork or lettering files were supplied (uploads folder only holds the earlier spec text). Nothing invented. When the files arrive: home screen and results only, never on the question screen.
+
+## P3 Results, sharing, answer recognition
+- Share picture showed the rarest answer by name (a spoiler for friends who have not played). Now shows the tier and points instead ("RAREST: BACK POST · 150 PTS"). Share text was already spoiler-free.
+- New equivalent-names table in `src/match.js` (USA/US/America, Holland/Netherlands, Man U/Man Utd, Spurs, PSG, Team GB ...). An equivalent never overrides a name another answer owns (e.g. "Ireland" vs "Northern Ireland"). 15 new regression tests.
+- The page's copy of the matcher is now injected from `src/match.js` between `/*MATCH*/` markers so the two cannot drift.
+- First game no longer says "NEW PERSONAL BEST" (there was nothing to beat).
+
+## P4 Your Sporting Scout
+- Added accuracy, average rarity of right answers, points per question, best game and a "form" line (last 7 games vs earlier). Each sport row now shows percent right and points per question. Still device-only.
+
+## P5 Private leagues
+- Server `src/leagues.js`, tables in `schema.sql` (leagues, league_members, league_scores).
+- Create / join by 8-character invite code (link `?join=CODE`), nickname per league, Today and Last 7 days tables, share invite, "use on another device" link (`#lt=` token in the URL fragment, never sent to the server in logs), leave league (deletes your scores; empty leagues are deleted).
+- Access control: board/leave need a member token; only its SHA-256 is stored. Scores are worked out by the server in /api/finish from recorded answers and only for complete games; first score per day counts, so replays on a cleared browser change nothing. Nicknames checked (letters/digits, 2-16 chars, small rude-word filter). Max 50 members.
+- Privacy page updated (what leagues store, who sees what, retention).
+- Daily cron now applies the retention periods from the privacy page (answers/plays 24 months, reports 12 months, idle leagues 12 months).
+- Tests: `tests/api.test.mjs` (62 checks incl. forged scores, wrong secrets, foreign origin, oversized bodies, closed days, injection-shaped input) and `tests/e2e/leagues.mjs` (13 browser checks, two devices). All pass.
+- Bug found and fixed during testing: "Create league" fell back to the league list (a `false > -1` check).
+
+## P6 Analytics and real rarity
+- `scripts/stats.sql`: read-only queries for players, completion, return rates (from first-game date only), shares, question health, most common wrong guesses, reports, leagues, countries. All checked against the local database.
+- `scripts/rarity.mjs` + `tests/rarity.test.mjs`: suggests tiers from real answer shares (finished games only, guesses over 1.5 s, one per player). Needs 200 right answers per question before it suggests anything; answers nobody gave only move with 1,000+. Report only, never changes the bank. Test fixtures are labelled synthetic.
+
+## P7 Question review (first 14 days)
+- Full write-up: `docs/QUESTION_REVIEW.md`. Schedule untouched. 1 wrong answer removed, 3 bad/duplicate entries fixed, 1 off-sport entry removed, about 100 missing answers added, 7 items flagged for a decision. Recent results (World Cup 2026, FA Cup, League Cup, Europa League, Champions Cup, relegations) re-checked against news sources today.
+
+## P8-P9 Testing and fixes
+- New automated tests (all passing at the end of the session):
+  - `tests/days.test.mjs` (56): midnight in GMT and BST, clock changes, 03:00 grace period, every scheduled day has 7 questions, fallback days stable.
+  - `tests/api.test.mjs` (62): see P5, plus server-worked-out scores and first-answer-counts.
+  - `tests/e2e/game.mjs` (39): 6 screen sizes (iPhone SE, iPhone 13, Pixel 7, iPad, desktop, phone landscape), first-visit welcome, full game score, streak carry-on and reset, reload keeps progress, resume mid-game, share text has no answers, score picture, axe-core accessibility (WCAG A/AA, colour contrast excluded) on home, question, leagues, create form, and performance on a 4x slower CPU.
+  - `tests/e2e/leagues.mjs` (13).
+- Performance (local server, 4x slower CPU): page loads in about 0.4 s, 145 KB on first visit, home screen animates at 60 fps.
+- Fixed:
+  - Phone in landscape: the Leagues/Scout buttons and the Skip button were off the bottom of the screen. Short screens now get a compact layout that scrolls.
+  - A phone clock a few minutes out could make the page reload itself every 30 seconds around midnight. The page now uses the server's reset time, and so does the countdown.
+  - Saved data without stats (old or damaged) crashed the home screen. It now repairs itself.
+  - Question progress dots had an aria-label that screen readers ignore. Now "Question 3 of 7".
+  - League tables: today's score is re-sent automatically if it did not arrive the first time.
+- First-time player review: added a one-time welcome card (three rules, Kick off / Full rules). How to play (in game and on /how-to-play) now covers leagues. Leagues button on the home screen and on the results screen.
+- Cross-device: streaks, stats and Scout stay on the device (stated in the game and the privacy page). League membership can move to another device with the "Use on another device" link (tested).
+
+## P10 Production readiness
+- Security headers for every page (`public/_headers`): Content-Security-Policy (only this site plus Cloudflare Web Analytics), no framing, nosniff, referrer policy, permissions policy. API responses get nosniff and no-referrer. Checked on the local server; `_headers` itself is not served.
+- Long cache for fonts and icons.
+- Terms: leagues section (nicknames, removing abuse). Privacy: leagues section and retention. Meta descriptions and canonical links on terms/privacy, noindex on the 404 page.
+- README: one-time database step for leagues, how to run each test, analytics and rarity scripts.

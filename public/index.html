@@ -265,14 +265,22 @@ input{font-weight:600;letter-spacing:.5px}
 button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 0!important;padding:7px 12px!important;font:600 16px var(--body)!important;text-transform:none!important;letter-spacing:0!important}
 #msg{color:#ffb4a8}
 .sco h3{font:700 13px var(--disp);letter-spacing:1px;color:var(--gold);margin:16px 0 6px}.sco .arch{font:700 20px var(--disp);text-align:center;margin:6px 0 2px}.sco .sub{text-align:center;opacity:.8;margin:0 0 6px;font-size:15px}
-.sco .row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:15px}.sco .row span{flex:0 0 42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sco .row i{display:block;height:10px;border-radius:3px;background:var(--gold);min-width:3px}.sco .row b{margin-left:auto;font-weight:700;font-size:14px}
+.sco .row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:15px}.sco .row span{flex:0 0 36%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sco .row i{display:block;height:10px;border-radius:3px;background:var(--gold);min-width:3px}.sco .row b{margin-left:auto;font-weight:700;font-size:14px}
 .sco .bar{flex:1;background:#2a3550;border-radius:3px}.sco .early{background:rgba(255,210,63,.1);border:1px solid rgba(255,210,63,.35);border-radius:8px;padding:10px;margin:8px 0;font-size:15px}.sco .rare{display:flex;justify-content:space-between;gap:8px;margin:4px 0;font-size:15px}.sco .rare em{font-style:normal;font-weight:700}
+.hbt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hbt button{margin:0}
+#mod label{display:block;margin:12px 0 0;font-size:15px;text-align:left}#mod label input{margin-top:4px;font-size:18px}
+.lgt{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}.lgt td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.lgt td:first-child{width:28px;opacity:.7}.lgt td:last-child{text-align:right;font-weight:700;white-space:nowrap}.lgt tr.me td{color:var(--gold)}.lgt .yet{opacity:.55;font-weight:400}
+.tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;margin:0;padding:8px}.tabs button[aria-selected=true]{background:var(--gold)!important;color:#000!important}
+.lgl{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left}.lgcode{font:700 20px var(--disp);letter-spacing:3px;color:var(--gold)}.note{font-size:14px;opacity:.8}
+@media (max-height:500px){#home{top:6px!important;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}#home .lg{width:30px!important;height:30px!important;margin:0!important}#home .wm{font-size:38px!important;margin:2px 0 4px!important}#home>p.pnl:first-of-type{display:none}#home #hd{margin:0 0 8px!important}
+#ask,#rev{top:50px!important;bottom:0;overflow-y:auto}#ask .box{padding:10px 14px!important}#ask .q{font-size:19px!important;margin:6px 0!important;line-height:1.25!important}#ask .tag{margin:0!important}#ask input{padding:8px!important}#ask #msg{min-height:0!important;margin:4px 0!important}#ask #go{margin-top:2px!important;padding:10px!important}}
+.wel{padding-left:22px;margin:10px 0;text-align:left}.wel li{margin:0 0 8px;font-size:16px;line-height:1.35}
 </style>
 </head>
 <body>
 <canvas id="w" aria-hidden="true"></canvas>
 <noscript><p style="padding:24px;color:#fff;font:18px sans-serif">BACK POST is a free daily sports trivia game: seven questions a day, and the rarer your right answer, the more points you score. Please turn on JavaScript to play.</p></noscript>
-<div id="top" class="ov hide"><div id="qn" aria-label="Question progress"></div><div class="stat"><small>SCORE</small><span id="sc">0</span></div><div class="stat"><small>DISTANCE</small><span id="ds">0 m</span></div><button class="g" id="snd" aria-label="Sound">♪</button></div>
+<div id="top" class="ov hide"><div id="qn" role="img" aria-label="Question 1 of 7"></div><div class="stat"><small>SCORE</small><span id="sc">0</span></div><div class="stat"><small>DISTANCE</small><span id="ds">0 m</span></div><button class="g" id="snd" aria-label="Sound">♪</button></div>
 <div id="prog"><b id="pf"></b></div>
 
 <div id="home" class="ov" style="top:12vh">
@@ -282,7 +290,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
  <p id="hd" class="pnl" style="margin:0 0 14px;font-size:16px;padding:6px 12px"></p>
  <div style="max-width:320px;width:100%">
   <button id="play">Kick off</button>
-  <div style="display:flex;gap:8px"><button class="g" id="how">How to play</button><button class="g" id="st">Stats</button><button class="g" id="sct">Scout</button></div>
+  <div class="hbt"><button class="g" id="how">How to play</button><button class="g" id="lgh">Leagues</button><button class="g" id="st">Stats</button><button class="g" id="sct">Scout</button></div>
   <p id="stk" style="text-align:center;text-shadow:0 2px 6px #000"></p><button class="s" id="chl" style="display:block;margin:0 auto;text-shadow:0 2px 6px #000">Got a friend's challenge code?</button>
   <p class="pv" style="text-align:center;font-size:13px;margin:6px 0 0"><a href="/how-to-play" style="color:#fff">How to play</a> · <a href="/privacy" style="color:#fff">Privacy</a> · <a href="/terms" style="color:#fff">Terms</a></p>
  </div>
@@ -312,6 +320,11 @@ var ENV=["The Pitch","The Pool","The Track","The Courts","The Course","The Rink"
 // Questions come from the server each day (see /api/day). Answers never reach the browser.
 var DATA={q:[],s:[]},Q=DATA.q,SCHED=DATA.s||[];
 // Answer matching: same code as src/match.js on the server.
+/*MATCH*/
+// BACK POST answer matching. Shared by the server (src/worker.js), the tests
+// (tests/match.test.mjs) and the offline preview copy inside public/index.html.
+// Keep it dependency-free plain JavaScript.
+
 // ---- cleaning ---------------------------------------------------------------
 var LETTERS = { "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i" };
 var LEAD = /^(the|fc|afc|cf|sc|ac|ss|as) /;
@@ -329,6 +342,48 @@ function norm(s) {
 }
 function squash(s) { return s.replace(/ /g, ""); }
 
+// ---- equivalent names -------------------------------------------------------
+// Common other names for the same thing. If an answer (or one of its aliases)
+// matches one of these, every other name in the group is accepted too.
+// Only add names that can never mean something different in a sports quiz.
+var EQUIV = [
+  ["usa", "us", "united states", "united states of america", "america", "team usa"],
+  ["great britain", "gb", "team gb", "britain", "uk", "united kingdom"],
+  ["netherlands", "holland", "the netherlands"],
+  ["ivory coast", "cote divoire"],
+  ["south korea", "korea republic", "republic of korea"],
+  ["north korea", "korea dpr", "dpr korea"],
+  ["czech republic", "czechia"],
+  ["turkey", "turkiye"],
+  ["republic of ireland", "ireland", "roi", "eire"],
+  ["dr congo", "drc", "democratic republic of the congo", "congo dr"],
+  ["soviet union", "ussr"],
+  ["west germany", "frg"],
+  ["east germany", "gdr"],
+  ["bosnia and herzegovina", "bosnia"],
+  ["new zealand", "nz"],
+  ["south africa", "rsa"],
+  ["uae", "united arab emirates"],
+  ["manchester united", "man united", "man u", "man utd", "manchester utd", "mufc"],
+  ["manchester city", "man city", "mcfc"],
+  ["tottenham hotspur", "tottenham", "spurs", "thfc"],
+  ["wolverhampton wanderers", "wolves"],
+  ["paris saint germain", "psg", "paris sg"],
+  ["bayern munich", "bayern", "bayern munchen", "fc bayern"],
+  ["inter milan", "inter", "internazionale"],
+  ["ac milan", "milan"],
+  ["borussia dortmund", "dortmund", "bvb"],
+  ["borussia monchengladbach", "gladbach", "monchengladbach"],
+  ["atletico madrid", "atletico", "atleti"],
+  ["west ham united", "west ham"],
+  ["newcastle united", "newcastle"],
+  ["brighton and hove albion", "brighton"],
+  ["queens park rangers", "qpr"],
+  ["west bromwich albion", "west brom", "wba"]
+];
+var EQ = Object.create(null);
+EQUIV.forEach(function (grp) { grp.forEach(function (nm) { EQ[norm(nm)] = grp; }); });
+
 // Typos allowed for a guess of this length (letters only, spaces removed).
 function tolerance(len) { return len < 5 ? 0 : len <= 8 ? 1 : 2; }
 
@@ -341,7 +396,9 @@ function prepare(q) {
     String(q.a[tier]).split(";").forEach(function (raw) {
       raw = raw.trim(); if (!raw) return;
       var names = raw.split("|").map(function (x) { return x.trim(); }).filter(Boolean);
-      var e = { n: names[0], p: +tier, keys: [] };
+      var e = { n: names[0], p: +tier, keys: [], own: [] };
+      names.forEach(function (nm) { var k = norm(nm); if (k) e.own.push(k, squash(k)); });
+      names.slice().forEach(function (nm) { var grp = EQ[norm(nm)]; if (grp) grp.forEach(function (x) { if (names.indexOf(x) < 0) names.push(x); }); });
       names.forEach(function (nm) {
         var k = norm(nm); if (!k) return;
         [k, squash(k)].forEach(function (kk) {
@@ -353,6 +410,12 @@ function prepare(q) {
       e.last = parts.length > 1 ? parts[parts.length - 1] : null;
       entries.push(e);
     });
+  });
+  // An equivalent name never overrides a name another answer lists itself
+  // (e.g. "Ireland" when a question has both "Ireland" and "Northern Ireland").
+  Object.keys(byKey).forEach(function (k) {
+    var own = byKey[k].filter(function (e) { return e.own.indexOf(k) > -1; });
+    if (own.length && own.length < byKey[k].length) byKey[k] = own;
   });
   var near = String(q.near || "").split(";").map(function (x) { return squash(norm(x)); }).filter(Boolean);
   q._p = { entries: entries, byKey: byKey, near: near };
@@ -463,6 +526,8 @@ function suggest(q, raw, universe) {
 
 function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }
 
+/*/MATCH*/
+
 Q.forEach(function(q){q.e=[];for(var p in q.a)q.a[p].split(";").forEach(function(s){var al=s.split("|");q.e.push({n:al[0],p:+p,al:al.map(norm),last:norm(al[0]).split(" ").pop()})})});
 // Day, storage, state
 // Everyone gets the new questions at midnight UK and Irish time.
@@ -472,7 +537,8 @@ var day,DK,DATE,DSH,DN;
 function applyDay(d){day=d;DK=day.slice(5,7)+day.slice(8,10);DATE=new Date(Date.parse(day+"T12:00:00"));DSH=DATE.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});DN=Math.max(1,Math.floor((Date.parse(day)-Date.parse("2026-12-15"))/864e5)+1)}
 applyDay(localDay());
 function midGame(){return busy||!!(S&&S.cur&&S.cur.day===day&&S.cur.res.length&&S.cur.res.length<7)}
-function dayCheck(){if(localDay()!==day&&!midGame()&&!falling)location.reload()}
+// Online, the server says when the next day starts (so a phone clock that is a few minutes out cannot cause reload loops)
+var NEXT_AT=0;function dayCheck(){var turned=NEXT_AT?Date.now()>=NEXT_AT:localDay()!==day;if(turned&&!midGame()&&!falling)location.reload()}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)dayCheck()});setInterval(dayCheck,30000);
 function rnd(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
 function localOrd(){if(SCHED[DN-1]){var byId={};Q.forEach(function(q){byId[q.id]=q});var fx=SCHED[DN-1].map(function(id){return byId[id]}).filter(Boolean);if(fx.length===7)return fx}
@@ -487,7 +553,7 @@ function localOrd(){if(SCHED[DN-1]){var byId={};Q.forEach(function(q){byId[q.id]
  return res}
 var ord=null;
 var S;try{S=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem("farpost-v1"))}catch(e){}
-S=S||{stats:{best:0,streak:0,last:"",played:0},cur:null,done:null};
+S=S||{stats:{best:0,streak:0,last:"",played:0},cur:null,done:null};if(!S.stats||typeof S.stats!=="object")S.stats={best:0,streak:0,last:"",played:0};
 var PID;function newPID(){PID=(function(){try{localStorage.removeItem("backpost-id");var o=JSON.parse(localStorage.getItem("backpost-day-id")||"null");if(!o||o.d!==day){o={d:day,id:(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))};localStorage.setItem("backpost-day-id",JSON.stringify(o))}return o.id}catch(e){return "anon-"+Math.random().toString(36).slice(2)}})()}newPID();
 var API=/(^|\.)backpost\.io$|\.workers\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 // On the live site the server holds the answers and checks every guess.
@@ -499,7 +565,7 @@ function ev(name){if(API)try{fetch("/api/event",{method:"POST",keepalive:true,he
 var loading=null;
 function loadDay(){if(!ONLINE){ord=localOrd();return Promise.resolve(true)}
  if(loading)return loading;
- loading=fetch("/api/day",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){loading=null;if(!d||!d.qs||d.qs.length!==7)return false;if(d.day!==day){applyDay(d.day);newPID()}ord=d.qs;return true}).catch(function(){loading=null;return false});
+ loading=fetch("/api/day",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(d){loading=null;if(!d||!d.qs||d.qs.length!==7)return false;if(d.day!==day){applyDay(d.day);newPID()}if(d.next>0)NEXT_AT=Date.now()+d.next+1500;ord=d.qs;return true}).catch(function(){loading=null;return false});
  return loading}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var TH=[0,50,100,150,200,250,300,400,500,700];function scn(m){var p=m/10;for(var k=0;k<9;k++)if(p<TH[k+1])return k*1000+Math.max(0,p-TH[k])/(TH[k+1]-TH[k])*1000;return 9000}
@@ -957,7 +1023,7 @@ function show(ids){["home","ask","rev","res","top","mod"].forEach(function(i){va
 function emo(c,e){var x=c.getContext("2d");x.clearRect(0,0,16,16);x.font="13px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(e,8,9)}
 function sportOf(q){return q.s?[0,q.s[0],q.s[1]]:[0,"⚽","FOOTBALL"]}
 var scShown=0;function setSc(v,inst){var from=scShown,t1=performance.now();if(inst||RM||from===v){scShown=v;$("sc").textContent=v;return}(function st(n){var u=Math.min(1,(n-t1)/700);scShown=Math.round(from+(v-from)*u);$("sc").textContent=scShown;if(u<1)requestAnimationFrame(st)})(t1)}
-function qnSet(i){var h="";for(var j=0;j<7;j++)h+='<i class="'+(j<i?"d":j===i?"c":"")+'"></i>';$("qn").innerHTML=h}
+function qnSet(i){var h="";for(var j=0;j<7;j++)h+='<i class="'+(j<i?"d":j===i?"c":"")+'"></i>';$("qn").innerHTML=h;$("qn").setAttribute("aria-label","Question "+Math.min(7,i+1)+" of 7")}
 var tmOn=false,VEL=0,pcam=0,lastT=0,lastEnv=-1;
 function move(to,dur){return new Promise(function(done){var from=cam,e=0,last=performance.now();if(RM||dur<.05){cam=to;return done()}
  (function st(now){e+=(now-last)/1000*(ff?8:1);last=now;var u=Math.min(1,e/dur),s=u*u*u*(u*(u*6-15)+10);cam=from+(to-from)*s;
@@ -1012,7 +1078,7 @@ async function submit(txt,timeout){if(busy||(inflight&&!timeout))return;
  tone(440,.06,"square",.04);show(["top"]);await sleep(220);if(lastQ)finish();else ask()}
 function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.reduce(function(a,b){return a+b.p},0),st=S.stats;
  if(S.cur){var pre={streak:st.streak,last:st.last,played:st.played,best:st.best},y=new Date(Date.parse(day)-864e5).toISOString().slice(0,10);st.streak=st.last===y?st.streak+1:1;st.last=day;st.played++;
-  var pb=sc>st.best;st.best=Math.max(st.best,sc);S.done={day:day,res:r,score:sc,pb:pb,pre:pre};S.hist=S.hist||{};S.hist[day]=sc;S.first=S.first||day;if(ONLINE)post("/api/finish",{first:S.first});S.cur=null;save();if(pb||sc>=500)burst("#ffd23f",90),tone(784,.5,"triangle",.08,.1),tone(1046,.6,"triangle",.08,.3)}
+  var pb=pre.played>0&&sc>st.best;st.best=Math.max(st.best,sc);S.done={day:day,res:r,score:sc,pb:pb,pre:pre};S.hist=S.hist||{};S.hist[day]=sc;S.first=S.first||day;if(ONLINE)post("/api/finish",{first:S.first,lt:lgTokens()}).then(function(x){if(x&&S.done&&S.done.day===day){S.done.sent=1;save()}});S.cur=null;save();if(pb||sc>=500)burst("#ffd23f",90),tone(784,.5,"triangle",.08,.1),tone(1046,.6,"triangle",.08,.3)}
  var m=sc*10,env=ENV[envOf(Math.min(m,6999))],ok=r.filter(function(x){return x.p}),ob=ok.slice().sort(function(a,b){return b.p-a.p})[0],em=r.map(function(x){return x.p?TN[x.p][2]:"⬛"}).join(" ");
  var txt="BACK POST · "+DSH+"\n"+sc+"/1050 · "+m.toLocaleString("en-GB")+" m · "+env+"\n"+em+"\n"+(st.streak>1?st.streak+" day streak\n":"")+"https://backpost.io/?s=sh";
  var qtxt=function(x,i){var q=(ord&&ord[x.id!=null?x.id:i])||{q:x.q||""};if(!q.q)return"";var t=q.q.replace(/^Name (a|an|one of the ten) /,"");return t.charAt(0).toUpperCase()+t.slice(1)},
@@ -1021,13 +1087,13 @@ function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.redu
  cl=ch?(sc>ch.score?"You beat your friend's "+ch.score+" by "+(sc-ch.score)+".":sc===ch.score?"Level with your friend on "+ch.score+".":(ch.score-sc)+" short of your friend's "+ch.score+"."):"";
  var ctxt="I got "+sc+" on today's BACK POST. Beat it.\nMy code: BP"+DK+"-"+sc+"\nhttps://backpost.io/?s=ch";
  cam=camT=Math.min(m,TOP);explore=true;$("envn").classList.add("hide");setProg(m);show(["res"]);
- $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share score</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
+ $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share score</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+(API?'<button class="g" id="lgr">'+(S.leagues.length?'League tables':'Start a league with friends')+'</button>':'')+''+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
  $("chb").onclick=async function(){var b=$("chb");ev("challenge");try{if(navigator.share){await navigator.share({text:ctxt});b.textContent="Challenge sent"}else{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}catch(e2){b.textContent="Couldn't copy here"}}};
  $("shp").onclick=function(){shareModal(r,sc,m,env,ok,ob,txt)};
  $("shb").onclick=async function(){var b=$("shb");ev("share_text");try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e2){shareModal(r,sc,m,env,ok,ob,txt)}}};
  var ax=$("a2x");if(ax)ax.onclick=function(){S.a2hs=1;save();var t=$("a2t");if(t)t.remove()};
  (function(){var e=document.querySelector("#res .big");if(!e||RM)return;var t0=performance.now(),sm=e.querySelector("small"),sh=sm?sm.outerHTML:"";(function f(t){var k=Math.min(1,(t-t0)/900),v=Math.round(sc*(1-Math.pow(1-k,3)));e.innerHTML=v+sh;if(k<1)requestAnimationFrame(f)})(t0)})();
- $("hm").onclick=home;if($("rpl"))$("rpl").onclick=replay;cd();clearInterval(window.cdI);window.cdI=setInterval(cd,1000)}
+ $("hm").onclick=home;if($("lgr"))$("lgr").onclick=function(){S.leagues.length===1?lgBoard(0,"today"):leagues()};if($("rpl"))$("rpl").onclick=replay;cd();clearInterval(window.cdI);window.cdI=setInterval(cd,1000)}
 // Share card
 function a2hsTip(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
  if(!ios||standalone||S.a2hs||!ONLINE)return"";ev("a2hs_shown");return'<div id="a2t" class="cdp" style="display:block;text-align:left;line-height:1.35"><b style="font:700 12px var(--disp);color:var(--gold)">KEEP YOUR STREAK SAFE</b><br>Tap the Share button in Safari, then <b>Add to Home Screen</b>. iPhones can wipe saved progress for websites after a week away.<br><button class="s" id="a2x" style="margin:4px 0 0;padding:0">Got it</button></div>'}
@@ -1056,7 +1122,7 @@ function buildCard(r,sc,m,env,ok,ob){
  var sq=96,gap=14,tot=7*sq+6*gap,x0=540-tot/2;
  r.forEach(function(q,i){var xx=x0+i*(sq+gap),yy=815;g2.fillStyle=q.p?TN[q.p][1]:"#3a4258";g2.fillRect(xx,yy,sq,sq);g2.fillStyle="rgba(255,255,255,.35)";g2.fillRect(xx,yy,sq,10);g2.fillStyle="rgba(0,0,0,.28)";g2.fillRect(xx,yy+sq-10,sq,10);
   g2.font="46px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";g2.textAlign="center";g2.textBaseline="middle";g2.fillStyle="#000";g2.fillText(IC[q.p||0],xx+sq/2,yy+sq/2+3)});
- px(ob?"RAREST: "+ob.n.toUpperCase().slice(0,26):"NO ANSWERS LANDED",540,925,34,"#ffd23f",0,0,0);
+ px(ob?"RAREST: "+TN[ob.p][0]+"  ·  "+ob.p+" PTS":"NO ANSWERS LANDED",540,925,34,ob?TN[ob.p][1]:"#ffd23f",0,0,0);
  px(ok.length+"/7 CORRECT  ·  BACKPOST.IO",540,975,30,"#ffffff",0,0,0);
  return big}
 async function shareModal(r,sc,m,env,ok,ob,txt){
@@ -1074,7 +1140,7 @@ async function shareModal(r,sc,m,env,ok,ob,txt){
  $("sh3").onclick=async function(){try{var b=await getBlob();try{var dl=await claude.use("downloads");if(dl){await dl.save({filename:"back-post-"+day+".png",data:b});st("Saved");return}}catch(e2){}var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="back-post-"+day+".png";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);st("Saving…")}catch(e){st("Couldn't save here. Press and hold (or right-click) the picture.")}};
  $("sh4").onclick=async function(){try{await navigator.clipboard.writeText(txt);st("Text copied")}catch(e){st("Couldn't copy here.")}};
  $("sh5").onclick=finish}
-function cd(){var e=$("cd");if(!e)return;var l=Math.max(0,86400-lonParts().secs);e.textContent=""+Math.floor(l/3600)+"h "+Math.floor(l%3600/60)+"m "+l%60+"s"}
+function cd(){var e=$("cd");if(!e)return;var l=NEXT_AT?Math.max(0,Math.round((NEXT_AT-1500-Date.now())/1000)):Math.max(0,86400-lonParts().secs);e.textContent=""+Math.floor(l/3600)+"h "+Math.floor(l%3600/60)+"m "+l%60+"s"}
 var TEST=!/(^|\.)backpost\.io$/.test(location.hostname)||/[?&]test/.test(location.search);
 function replay(){try{localStorage.removeItem("backpost-day-id")}catch(e){}newPID();var d=S.done;if(d&&d.day===day){if(d.pre){S.stats.streak=d.pre.streak;S.stats.last=d.pre.last;S.stats.played=d.pre.played;S.stats.best=d.pre.best}if(S.hist)delete S.hist[day]}S.done=null;S.cur=null;save();clearInterval(window.cdI);home();setTimeout(function(){$("play").onclick()},350)}
 function modal(h){$("mod").innerHTML='<div class="box">'+h+'<button id="mc">Close</button></div>';show(["mod"]);$("mc").onclick=home}
@@ -1094,6 +1160,7 @@ $("how").onclick=function(){
  '<h3>Climbing</h3><p>Each point is 10 metres. You start at the bottom and your score carries you up through nine areas:</p><div class="has">'+areas+'</div>'+
  '<h3>After each question</h3><p>You see your answer and the points it scored. If you missed, you see one answer that would have worked. Tap <b>Next</b> when you are ready.</p>'+
  '<h3>Sharing</h3><p>Share a picture of your score, or send a friend your code. When they enter it, their results show how they did against you.</p>'+
+ '<h3>Leagues</h3><p>Make a private league, send your friends the invite link, and everyone\'s daily score goes on one table. Pick a nickname; no sign-up. Nobody sees anyone else\'s answers.</p>'+
  '<h3>Good to know</h3><ul><li>Answers cover results up to the end of 2026.</li><li>For now, how rare an answer is comes from our own estimate (titles, caps, goals and so on). Once enough people play, points will come from what players actually answer.</li><li>BACK POST is an independent game. It is not affiliated with, or endorsed by, any league, club, governing body or player.</li><li><a href="/privacy" style="color:#fff">Privacy</a> · <a href="/terms" style="color:#fff">Terms</a></li><li>If a right answer gets rejected, tap <b>I think my answer was right</b> after the question.</li></ul></div>')};
 $("st").onclick=function(){var s=S.stats,H=S.hist||{},d=[],i,t=Date.parse(day);for(i=6;i>=0;i--)d.push(new Date(t-i*864e5).toISOString().slice(0,10));var vals=d.map(function(k){return H[k]}),done=vals.filter(function(v){return v!=null}),avg=done.length?Math.round(done.reduce(function(a,b){return a+b},0)/done.length):0;
  var bars='<div class="hist">'+d.map(function(k,i){var v=vals[i];return'<div><i style="height:'+(v!=null?Math.max(4,Math.round(v/1050*100)):2)+'px;background:'+(v!=null?'var(--gold)':'#2a3550')+'"></i><small>'+(v!=null?v:"-")+'</small></div>'}).join("")+'</div>';
@@ -1108,10 +1175,14 @@ function scout(){var L=(S.log||[]).filter(function(x){return x&&x.s}),n=L.length
  var h='<div class="sco"><b>Your Scout</b>';
  if(!n){modal(h+'<p class="sub" style="margin-top:12px">Play today\'s seven and your Scout starts building a picture of what you know.</p></div>');return}
  var best=ranked[0],arch=n<21?"Still being scouted":(best&&best.avg>=20&&ranked.length>2&&best.avg>ranked[ranked.length-1].avg*1.6?ARCH[best.k]||"The "+cap(best.k)+" Specialist":"The All-Rounder");
- h+='<p class="arch">'+esc(arch)+'</p><p class="sub">'+n+' question'+(n==1?'':'s')+' scouted · '+Math.round(hit/n*100)+'% answered · '+Math.round(tot/n)+' pts a question</p>';
+ var games=Object.keys(S.hist||{}).length,rar=hit?Math.round(tot/hit):0;
+ h+='<p class="arch">'+esc(arch)+'</p><p class="sub">'+n+' question'+(n==1?'':'s')+' scouted across '+games+' game'+(games==1?'':'s')+'</p>';
+ h+='<div class="gr"><div><span>'+Math.round(hit/n*100)+'%</span>accuracy</div><div><span>'+rar+'</span>avg rarity</div><div><span>'+Math.round(tot/n)+'</span>pts / question</div><div><span>'+(S.stats&&S.stats.best||0)+'</span>best game</div></div>';
+ var HK=Object.keys(S.hist||{}).sort(),rec=HK.slice(-7),old=HK.slice(0,-7);
+ if(old.length>=3){var av=function(k){return k.reduce(function(a,d){return a+S.hist[d]},0)/k.length},ra=av(rec),oa=av(old),df=Math.round(ra-oa);h+='<p class="sub" style="margin-top:8px">Form: last '+rec.length+' games average '+Math.round(ra)+(Math.abs(df)<15?', about the same as before.':df>0?', up '+df+' on your earlier games.':', down '+(-df)+' on your earlier games.')+'</p>'}
  if(n<21)h+='<div class="early"><b>Early days.</b> Your Scout needs about 3 days of games (21 questions) before it can say much. '+(21-n)+' to go.</div>';
- function bar(r){var w=Math.round(Math.min(1,r.avg/80)*100);return'<div class="row"><span>'+esc(cap(r.k))+'</span><div class="bar"><i style="width:'+w+'%"></i></div><b>'+Math.round(r.avg)+'</b></div>'}
- if(ranked.length){h+='<h3>Strongest</h3>'+ranked.slice(0,3).map(bar).join("");if(ranked.length>=5)h+='<h3>Room to grow</h3>'+ranked.slice(-2).reverse().map(bar).join("");h+='<p style="opacity:.6;font-size:13px;margin:4px 0 0">Average points per question. A sport shows once you have had '+min+' questions on it.</p>'}
+ function bar(r){var w=Math.round(Math.min(1,r.avg/80)*100);return'<div class="row" aria-label="'+esc(cap(r.k))+': '+Math.round(r.hr*100)+' percent right, '+Math.round(r.avg)+' points a question"><span>'+esc(cap(r.k))+'</span><div class="bar"><i style="width:'+w+'%"></i></div><b>'+Math.round(r.hr*100)+'% · '+Math.round(r.avg)+'</b></div>'}
+ if(ranked.length){h+='<h3>Strongest</h3>'+ranked.slice(0,3).map(bar).join("");if(ranked.length>=5)h+='<h3>Room to grow</h3>'+ranked.slice(-2).reverse().map(bar).join("");h+='<p style="opacity:.6;font-size:13px;margin:4px 0 0">Percent right · average points per question. A sport shows once you have had '+min+' questions on it.</p>'}
  if(T.History&&T.General&&T.History.q>=3&&T.General.q>=3){var a=T.History.p/T.History.q,b=T.General.p/T.General.q;h+='<h3>Style</h3><p style="margin:0;font-size:15px">'+(Math.abs(a-b)<6?'Even split: you are as good on results and records as on general sport knowledge.':a>b?'Record keeper: you score more on results and history ('+Math.round(a)+' a question) than general knowledge ('+Math.round(b)+').':'Broad knowledge: you score more on general sport ('+Math.round(b)+' a question) than results and history ('+Math.round(a)+').')+'</p>'}
  var rare=L.filter(function(x){return x.p>=45&&x.n}).sort(function(a,b){return b.p-a.p||(b.d>a.d?1:-1)}),seen={};rare=rare.filter(function(x){if(seen[x.n])return 0;return seen[x.n]=1}).slice(0,5);
  if(rare.length)h+='<h3>Rarest answers</h3>'+rare.map(function(x){return'<div class="rare"><em>'+esc(x.n)+'</em><span style="color:'+TN[x.p][1]+'">'+TN[x.p][0]+' · '+x.p+'</span></div>'}).join("");
@@ -1134,9 +1205,74 @@ $("snd").onclick=function(){snd=!snd;$("snd").style.opacity=snd?1:.4};
  document.addEventListener("drop",function(e){if(e.target&&e.target.id==="in")e.preventDefault()});
 })();
 if(window.visualViewport){var vvf=function(){var a=$("ask");if(!a)return;var kb=innerHeight-visualViewport.height>120;a.style.top=kb?Math.max(8,visualViewport.offsetTop+8)+"px":"11vh"};visualViewport.addEventListener("resize",vvf);visualViewport.addEventListener("scroll",vvf)}
+
+// ---- Private leagues (server: src/leagues.js) ----
+S.leagues=S.leagues||[];
+var LGE={league_name:"League names need 2 to 24 letters or numbers.",player_name:"Nicknames need 2 to 16 letters or numbers, and nothing rude.",code:"Invite codes are 8 letters and numbers.",no_league:"No league has that code. Check it with whoever sent it.",full:"That league is full (50 players).",name_taken:"Someone in that league already has that nickname. Try another.",not_member:"You are no longer in this league."};
+function lgPost(a,b){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},9000);
+ return fetch("/api/league/"+a,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b),signal:c&&c.signal}).then(function(r){clearTimeout(t);return r.json().then(function(j){return{s:r.status,j:j}},function(){return{s:r.status,j:{}}})}).catch(function(){clearTimeout(t);return{s:0,j:{}}})}
+function lgTokens(){return S.leagues.map(function(l){return l.tok})}
+function lgErr(r){return r.s===0?"Connection problem. Try again.":LGE[r.j&&r.j.error]||"Something went wrong. Try again."}
+function lgRepost(){if(ONLINE&&S.done&&S.done.day===day&&S.leagues.length&&!S.noshare)post("/api/finish",{first:S.first,lt:lgTokens()})}
+function lgCode(c){return c.slice(0,4)+"-"+c.slice(4)}
+function leagues(){
+ if(!API){modal('<b>Leagues</b><p>Private leagues with friends work on backpost.io.</p>');return}
+ var h='<b>Leagues</b>';
+ if(S.leagues.length)h+=S.leagues.map(function(l,i){return'<button class="g lgl" data-i="'+i+'"><span>'+esc(l.name)+'</span><span aria-hidden="true">›</span></button>'}).join("");
+ else h+='<p>Play against friends, family or your club. Make a league, send the link, and everyone\'s daily score goes on one table. No sign-up, and answers stay hidden.</p>';
+ h+='<button id="lgc">Create a league</button><button class="g" id="lgj">Join with a code</button>';
+ if(S.noshare)h+='<p class="note">Answer sharing is off, so your scores will not reach league tables. You can turn it on in Stats.</p>';
+ modal(h);document.querySelectorAll(".lgl").forEach(function(b){b.onclick=function(){lgBoard(+b.dataset.i,"today")}});
+ $("lgc").onclick=function(){lgForm(false)};$("lgj").onclick=function(){lgForm(true,"")}}
+function lgForm(join,code){
+ modal('<b>'+(join?'Join a league':'Create a league')+'</b>'+(join?'<label>Invite code<input id="lgcode" value="'+esc(code||"")+'" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-2345"></label>':'<label>League name<input id="lgname" maxlength="24" autocomplete="off" placeholder="e.g. Sunday Five-a-side"></label>')+
+  '<label>Your nickname in this league<input id="lgnick" maxlength="16" autocomplete="nickname" value="'+esc(S.lnick||"")+'"></label><p id="lgm" role="status" style="min-height:22px;margin:8px 0 0"></p><button id="lgs">'+(join?'Join league':'Create league')+'</button><button class="g" id="lgb">Back</button>');
+ $("lgb").onclick=leagues;
+ $("lgs").onclick=function(){var b=$("lgs"),nick=$("lgnick").value.trim(),body=join?{code:$("lgcode").value,player:nick}:{name:$("lgname").value.trim(),player:nick};
+  var known=!join?-1:S.leagues.findIndex(function(l){return l.code===String(body.code).toUpperCase().replace(/[^A-Z0-9]/g,"")});if(known>-1){lgBoard(known,"today");return}
+  b.disabled=true;$("lgm").textContent=join?"Joining…":"Creating…";
+  lgPost(join?"join":"create",body).then(function(r){b.disabled=false;if(r.s!==200){$("lgm").textContent=lgErr(r);return}
+   S.lnick=nick;S.leagues.push({id:r.j.league.id,name:r.j.league.name,code:r.j.league.code,tok:r.j.token});save();ev(join?"league_join":"league_create");lgRepost();setTimeout(function(){lgBoard(S.leagues.length-1,"today",!join)},400)})}}
+function lgBoard(i,tab,fresh){var L=S.leagues[i];if(!L)return leagues();
+ modal('<b>'+esc(L.name)+'</b><p role="status">Loading the table…</p>');
+ lgPost("board",{token:L.tok}).then(function(r){
+  if(r.s===403){S.leagues.splice(i,1);save();modal('<b>'+esc(L.name)+'</b><p>'+LGE.not_member+'</p>');return}
+  if(r.s!==200){modal('<b>'+esc(L.name)+'</b><p>'+lgErr(r)+'</p><button id="lgr2">Try again</button>');$("lgr2").onclick=function(){lgBoard(i,tab)};return}
+  var d=r.j;if(d.league.name!==L.name){L.name=d.league.name;save()}
+  var rows=d.rows.slice().sort(tab==="today"?function(a,b){return(b.today==null?-1:b.today)-(a.today==null?-1:a.today)}:function(a,b){return b.week-a.week||b.played-a.played}),rk=0,prev=null;
+  var tb=rows.map(function(x,k){var v=tab==="today"?x.today:x.week;if(v!==prev){rk=k+1;prev=v}var show=tab==="today"?(x.today==null?'<span class="yet">yet to play</span>':x.today+(x.correct!=null?' <small style="opacity:.6;font-weight:400">'+x.correct+'/7</small>':'')):x.week+' <small style="opacity:.6;font-weight:400">'+x.played+(x.played==1?' day':' days')+'</small>';
+   return'<tr class="'+(x.id===d.me?"me":"")+'"><td>'+((tab==="today"&&x.today==null)?"":rk)+'</td><td>'+esc(x.name)+(x.id===d.me?' (you)':'')+'</td><td>'+show+'</td></tr>'}).join("");
+  var played=S.done&&S.done.day===day,mine=d.rows.find(function(x){return x.id===d.me});
+  if(played&&mine&&mine.today==null&&!S.noshare&&ONLINE&&!L.rp){L.rp=day;post("/api/finish",{first:S.first,lt:[L.tok]}).then(function(){lgBoard(i,tab,fresh)});return}
+  var link="https://backpost.io/?join="+L.code+"&s=lg";
+  modal('<b>'+esc(L.name)+'</b>'+(fresh?'<p>League made. Send the invite to your friends.</p>':'')+
+   '<div class="tabs" role="tablist"><button class="g" role="tab" id="t1" aria-selected="'+(tab==="today")+'">Today</button><button class="g" role="tab" id="t2" aria-selected="'+(tab!=="today")+'">Last 7 days</button></div>'+
+   '<table class="lgt"><tbody>'+tb+'</tbody></table>'+
+   (tab==="today"?'<p class="note">Scores show once each player finishes today\'s seven. Answers stay hidden. The table starts again at midnight UK time.</p>':'<p class="note">Total points from the last 7 days, today included.</p>')+
+   (played&&mine&&mine.today==null&&!S.noshare?'<p class="note">Your score for today has not reached this table yet. It is sent when you finish; <button class="s" id="lgrp" style="padding:0;margin:0">send it again</button>.</p>':'')+
+   '<p style="margin:14px 0 4px">Invite code</p><div class="lgcode">'+lgCode(L.code)+'</div><button id="lgsh">Share invite link</button>'+
+   '<button class="g" id="lgdev">Use on another device</button><p id="lgm" role="status" class="note" style="min-height:20px"></p><button class="s" id="lglv">Leave league</button><button class="g" id="lgb">All leagues</button>');
+  $("t1").onclick=function(){lgBoard(i,"today")};$("t2").onclick=function(){lgBoard(i,"week")};$("lgb").onclick=leagues;
+  if($("lgrp"))$("lgrp").onclick=function(){lgRepost();setTimeout(function(){lgBoard(i,tab)},700)};
+  var txt="Join my BACK POST league \""+L.name+"\": "+link;
+  $("lgsh").onclick=async function(){ev("league_invite");try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("lgm").textContent="Invite copied. Paste it to your friends."}catch(e){if(e&&e.name==="AbortError")return;$("lgm").textContent="Couldn't copy here. The code is "+lgCode(L.code)+"."}};
+  $("lgdev").onclick=async function(){var u="https://backpost.io/#lt="+L.tok;try{await navigator.clipboard.writeText(u);$("lgm").textContent="Link copied. Open it on your other phone or computer. Keep it to yourself: anyone with it plays as you in this league."}catch(e){$("lgm").textContent="Couldn't copy here."}};
+  $("lglv").onclick=function(){var b=$("lglv");if(!b.dataset.c){b.dataset.c=1;b.textContent="Tap again to leave "+L.name;return}
+   lgPost("leave",{token:L.tok}).then(function(r){if(r.s===200||r.s===403){S.leagues.splice(i,1);save();leagues()}else $("lgm").textContent=lgErr(r)})};
+ })}
+$("lgh").onclick=leagues;
+(function(){if(!API)return;var m=/[?&]join=([A-Za-z0-9]{4}-?[A-Za-z0-9]{4})/.exec(location.search),t=/#lt=([a-f0-9]{16}\.[a-f0-9]{32})/.exec(location.hash);
+ if(m||t)try{history.replaceState(null,"",location.pathname)}catch(e){}
+ if(m)setTimeout(function(){lgForm(true,m[1].toUpperCase())},400);
+ if(t)lgPost("board",{token:t[1]}).then(function(r){if(r.s!==200)return;var k=S.leagues.findIndex(function(l){return l.id===r.j.league.id});if(k<0){S.leagues.push({id:r.j.league.id,name:r.j.league.name,code:r.j.league.code,tok:t[1]});save();k=S.leagues.length-1}lgBoard(k,"today")})})();
 var UNI=ONLINE?null:buildUniverse(Q);
 emo($("logo"),$("logo").dataset.e);
+// First visit: a short welcome before the first game
+function welcome(){S.intro=1;save();
+ modal('<b>Welcome to BACK POST</b><ol class="wel"><li><b>Seven sports questions a day.</b> Same for everyone, 25 seconds each.</li><li><b>Any right answer counts,</b> but the rarer it is, the more points you get: an answer everyone thinks of scores 10, one almost nobody finds scores 150.</li><li><b>Climb from the pitch to the summit.</b> Every point is 10 metres.</li></ol><p class="note">Wrong guesses cost nothing, and spelling is forgiving. New questions every midnight (UK and Irish time).</p><button id="wk">Kick off</button><button class="g" id="wr">Full rules</button>');
+ $("wk").onclick=function(){home();setTimeout(function(){$("play").click()},160)};$("wr").onclick=function(){$("how").click()}}
 home();loadDay();
+if(!S.intro&&!(S.stats&&S.stats.played)&&!S.cur&&!/[?&]join=|#lt=/.test(location.href))setTimeout(welcome,650);
 </script>
 </body>
 </html>

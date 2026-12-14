@@ -3,6 +3,13 @@
 import { match, suggest, norm } from "../src/match.js";
 
 export const CASES = [
+  // Equivalent names (src/match.js EQUIV), accents, punctuation and spacing
+  ["98bfb153", "Man U", "Manchester United"], ["98bfb153", "Atleti", null], ["98bfb153", "Bayern München", "Bayern Munich"],
+  ["98bfb153", "AC milan", "AC Milan"], ["98bfb153", "Paris-Saint-Germain", "Paris Saint-Germain"],
+  ["6e743581", "Man U", "Manchester United"], ["6e743581", "manchester utd", "Manchester United"], ["6e743581", "MUFC", "Manchester United"],
+  ["c0883b89", "Team GB", "Great Britain"], ["c0883b89", "united states of america", "United States"],
+  ["bffd563d", "Holland", "Netherlands"], ["bffd563d", "Côte d'Ivoire", "Ivory Coast"], ["bffd563d", "Czechia", "Czech Republic"],
+  ["12e0a3bc", "GDR", "East Germany"], ["12e0a3bc", "Team USA", "United States"],
   // Champions League winners
   ["98bfb153", "man utd", "Manchester United"], ["98bfb153", "Man United", "Manchester United"], ["98bfb153", "Barca", "Barcelona"],
   ["98bfb153", "bayern munchen", "Bayern Munich"], ["98bfb153", "Inter", "Inter Milan"], ["98bfb153", "Arsenal", null],

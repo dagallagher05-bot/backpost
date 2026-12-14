@@ -11,15 +11,19 @@
 // POST /api/report   "I think my answer was right"
 // POST /api/event    anonymous counters (shares, Home Screen prompt)
 // GET  /api/health   quick check that the Worker and database are connected
+// POST /api/league/create | join | board | leave   private leagues (see leagues.js)
 
 import { match, suggest, buildUniverse } from "./match.js";
 import { BANK, SCHEDULE, EMERGENCY, BUILT } from "./questions.gen.js";
+import { leagueRoute, postLeagueScores } from "./leagues.js";
 
 const MAX_BODY = 4096;
 const TZ = "Europe/London";
 const BY_ID = Object.fromEntries(BANK.map((q) => [q.id, q]));
 const UNIVERSE = buildUniverse(BANK);
-const EVENTS = ["share", "share_text", "share_image", "challenge", "a2hs_shown", "a2hs_done", "report_open"];
+const EVENTS = ["share", "share_text", "share_image", "challenge", "a2hs_shown", "a2hs_done", "report_open", "league_create", "league_join", "league_invite"];
+
+export { londonParts, londonDay, dayIsOpen, questionsFor };
 
 export default {
   async fetch(request, env) {
@@ -46,6 +50,10 @@ export default {
         case "/api/report": return report(env, b, country);
         case "/api/event": return event(env, b);
       }
+      if (url.pathname.startsWith("/api/league/")) {
+        const r = await leagueRoute(url.pathname.slice(12), env, b, londonDay());
+        if (r) return json(r.body, r.status || 200);
+      }
       return json({ error: "not found" }, 404);
     } catch (e) {
       console.error(e && e.stack || e);
@@ -57,8 +65,26 @@ export default {
   async scheduled(event, env) {
     const left = Object.keys(SCHEDULE).filter((d) => d >= londonDay()).length;
     if (left < 7) console.warn(`BACK POST: only ${left} scheduled days left (last ${BUILT.last}).`);
+    await env.DB.batch(retention(londonDay()).map((q) => env.DB.prepare(q.sql).bind(...q.args)));
   },
 };
+
+// The retention periods promised on the privacy page, applied once a day.
+function retention(today) {
+  const ago = (n) => new Date(Date.parse(today + "T12:00:00Z") - n * 864e5).toISOString().slice(0, 10);
+  const y1 = ago(365), y2 = ago(730);
+  return [
+    { sql: "DELETE FROM answers WHERE day < ?", args: [y2] },
+    { sql: "DELETE FROM plays WHERE day < ?", args: [y2] },
+    { sql: "DELETE FROM reports WHERE day < ?", args: [y1] },
+    { sql: "DELETE FROM events WHERE day < ?", args: [y2] },
+    // leagues nobody has played in for a year (and that are over a year old)
+    { sql: "DELETE FROM league_scores WHERE league_id IN (SELECT id FROM leagues WHERE created < ? AND id NOT IN (SELECT league_id FROM league_scores WHERE day >= ?))", args: [y1, y1] },
+    { sql: "DELETE FROM league_members WHERE league_id IN (SELECT id FROM leagues WHERE created < ? AND id NOT IN (SELECT league_id FROM league_scores WHERE day >= ?))", args: [y1, y1] },
+    { sql: "DELETE FROM leagues WHERE created < ? AND id NOT IN (SELECT league_id FROM league_members)", args: [y1] },
+  ];
+}
+export { retention };
 
 // ---- days and questions ----------------------------------------------------
 function londonParts(d = new Date()) {
@@ -69,10 +95,10 @@ function londonDay(d) { return londonParts(d).day; }
 
 // A day is playable while it is today in the UK/Ireland, and for 3 hours after
 // midnight so a game started just before the reset can be finished.
-function dayIsOpen(day) {
-  const now = londonParts();
+function dayIsOpen(day, at = new Date()) {
+  const now = londonParts(at);
   if (day === now.day) return true;
-  const yesterday = londonDay(new Date(Date.now() - 864e5));
+  const yesterday = londonDay(new Date(at.getTime() - 864e5));
   return day === yesterday && now.secs < 3 * 3600;
 }
 
@@ -159,7 +185,9 @@ async function finish(env, b, country) {
   await env.DB.prepare(
     "INSERT OR IGNORE INTO plays (day, pid, score, correct, answered, first_day, country) VALUES (?, ?, ?, ?, ?, ?, ?)"
   ).bind(day, pid, score, correct, mine.length, first, country).run();
-  return json({ score, correct, answered: mine.length });
+  // Only a complete game (all 7 locked here) goes on league tables.
+  const leagues = mine.length === 7 ? await postLeagueScores(env, b.lt, day, score, correct) : 0;
+  return json({ score, correct, answered: mine.length, leagues });
 }
 
 async function report(env, b, country) {
@@ -201,5 +229,5 @@ function int(v, min, max) { const n = Math.round(Number(v)); return Number.isFin
 function dayStr(v) { return typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; }
 function list(v) { return Array.isArray(v) ? v.slice(0, 15).map((x) => str(x, 60)).filter(Boolean) : []; }
 function json(obj, status = 200) {
-  return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  return new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json", "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" } });
 }

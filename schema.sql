@@ -55,3 +55,34 @@ CREATE TABLE IF NOT EXISTS events (
   n    INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (day, name, src)
 );
+
+-- Private leagues. A league is reached only with its invite code; its table
+-- only with a member token (kept on the player's device, stored here hashed).
+-- Members choose a nickname for that league. Nothing else about them is stored.
+CREATE TABLE IF NOT EXISTS leagues (
+  id      TEXT PRIMARY KEY,
+  name    TEXT NOT NULL,
+  code    TEXT NOT NULL UNIQUE,         -- invite code, 8 characters
+  created TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS league_members (
+  id        TEXT PRIMARY KEY,
+  league_id TEXT NOT NULL,
+  name      TEXT NOT NULL,              -- nickname shown in this league
+  name_key  TEXT NOT NULL,              -- lower-case nickname, for uniqueness
+  secret    TEXT NOT NULL,              -- SHA-256 of the member's secret
+  created   TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (league_id, name_key)
+);
+CREATE INDEX IF NOT EXISTS league_members_l ON league_members (league_id);
+-- A member's score for a day, worked out by the server. First one counts.
+CREATE TABLE IF NOT EXISTS league_scores (
+  league_id TEXT NOT NULL,
+  member_id TEXT NOT NULL,
+  day       TEXT NOT NULL,
+  score     INTEGER NOT NULL,
+  correct   INTEGER NOT NULL,
+  created   TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (league_id, member_id, day)
+);
+CREATE INDEX IF NOT EXISTS league_scores_d ON league_scores (league_id, day);
