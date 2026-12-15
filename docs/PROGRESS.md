@@ -102,3 +102,4 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Reach the summit (500+) to win the day's trophy: results say "You won the Claret Jug!", and Stats has a trophy cabinet showing all five (greyed until won, with "x2" etc.).
 - Tests: game browser 51/51 (new: share menu links, cabinet), leagues 13/13 earlier in this session, answer checks 13,453.
 - 11:05: seven trophies, one per day, same for everyone, cycling weekly from launch day: Claret Jug, Sam Maguire Cup, Stanley Cup, Wimbledon Trophy, FA Cup, Liam MacCarthy Cup, the Ashes. Cabinet shows all seven. Tests: game 51, leagues 13, API 68.
+- 11:10: trophy placement now worked out from the actual gap on each screen (phones, tablets, laptops, desktops); trophy name moved to a small line under the title so it can never run into it. Game browser tests 51/51.

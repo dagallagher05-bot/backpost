@@ -280,7 +280,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 .gv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;text-align:left}.gv img{flex:none;width:76px;height:76px}.gv p{margin:0;font-size:16px;line-height:1.35}.gv small{display:block;font:700 10px var(--disp);letter-spacing:1px;color:var(--gold);margin-bottom:3px}
 .ghd{display:flex;align-items:center;gap:10px}.ghd img{width:56px;height:56px;flex:none}
 .qc{margin:-8px 0 12px;font-size:15px;opacity:.7;letter-spacing:.3px}
-#home{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#home .hsp{flex:1 1 auto;min-height:110px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+#home{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#home .hsp{flex:1 1 auto;min-height:110px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}#trn{font:700 11px var(--disp);letter-spacing:1.5px;color:#ffe27a;text-shadow:0 2px 0 #000}
 @media (max-height:500px){#home .hsp{display:none}}
 .sprev{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;margin:10px 0;text-align:left}.sprev img{flex:none;border-radius:8px;background:#2e8e42}.sprev p{margin:0;font-size:15px;line-height:1.35}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.app{display:block;text-align:center;padding:12px 8px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font:700 12px var(--disp);letter-spacing:1px}.app:last-child{grid-column:1/-1}
@@ -297,7 +297,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 <div id="home" class="ov" style="top:12vh">
  <canvas class="lg" id="logo" width="16" height="16" data-e="⚽"></canvas>
  <h1 class="wm">BACK POST<u></u></h1>
- <div class="hsp" id="hsp"></div>
+ <div class="hsp" id="hsp"><span id="trn"></span></div>
  <div class="gaf" id="hgaf"><img class="gfh" alt="The Gaffer" width="72" height="72"><p class="pnl bub">Seven prompts a day, same for everyone. Rare answers take you higher. Obvious ones barely count.</p></div>
  <p id="hd" class="pnl" style="margin:0 0 14px;font-size:16px;padding:6px 12px"></p>
  <div style="max-width:320px;width:100%">
@@ -962,6 +962,7 @@ function eRink(t){
 }
 
 // The summit trophy: one of seven famous (pre-1929, out-of-copyright) designs. Same for everyone; a new one each day, cycling weekly
+var TROPHY_Y=null;
 var TROPHIES=["The Claret Jug","The Sam Maguire Cup","The Stanley Cup","The Wimbledon Trophy","The FA Cup","The Liam MacCarthy Cup","The Ashes"],TROPHY=0;
 function trophyOf(){return ((DN-1)%7+7)%7}
 // a small picture of trophy i, for the trophy cabinet
@@ -1036,8 +1037,7 @@ function eSummit(t){
  R("#8a6a1f",cxp-26,pd-4,52,14);R("#c9a24b",cxp-26,pd-4,52,2);R("#e6c25f",cxp-10,pd-14,20,12);R("#c9a24b",cxp-10,pd-14,20,2);R("#c9a24b",cxp-26,pd-7,16,5);R("#c9a24b",cxp+10,pd-7,16,5);
  txt("1",cxp-1,pd-11,"#8a6a1f");txt("2",cxp-20,pd-3,"#8a6a1f");txt("3",cxp+19,pd-3,"#8a6a1f");
  var tb=pd-14;R("#2a1c0c",cxp-9,tb-6,18,6);R("#4a3418",cxp-9,tb-6,18,1);R("#ffd23f",cxp-4,tb-4,8,2);
- drawTrophy(cxp,tb);
- var tn=TROPHIES[TROPHY].toUpperCase();g.save();g.font="8px Silkscreen,monospace";g.textAlign="center";g.textBaseline="alphabetic";g.fillStyle="#1a1206";g.fillText(tn,cxp+1,tb-36);g.fillStyle="#ffe27a";g.fillText(tn,cxp,tb-37);g.restore();
+ drawTrophy(cxp,tb);TROPHY_Y=tb;
  for(i=0;i<5;i++){var sp=Math.sin(t*2.2+i*1.7);if(sp>.6){var sx3=cxp+Math.round(Math.cos(i*2.4)*16),sy3=tb-22+Math.round(Math.sin(i*1.9)*12);R("#fff",sx3,sy3-1,1,3);R("#fff",sx3-1,sy3,3,1)}}
  for(i=0;i<3;i++){var tx=X(.18+i*.32),ty=Y(6500+i*120,.9);R("#c9a24b",tx,ty+3,6,3);R("#ffd23f",tx+1,ty-3,4,5);R("#fff2a8",tx+1,ty-3,1,3);R("#ffd23f",tx+2,ty+2,2,2);if(Math.sin(t*2.5+i*2)>.7){R("#fff",tx+7,ty-3,1,3);R("#fff",tx+6,ty-2,3,1)}}
  confetti(t,6000,7000,30,40);
@@ -1056,6 +1056,8 @@ function seam(k,t,st){st=st||k;
 var SLOTS=[[ePitch,1000],[ePool,-1000],[eTrack,0],[eCourts,0],[eCourse,0],[eRink,0],[eArena,-2000],[eStadium,-2000],[eSummit,-2000]],SEAMS=[0,2,1,3,7,8,4,5,6];
 function shifted(f,off,t){var c=_cs;_cs=c+off;f(t);_cs=c}
 function draw(t){
+ // On the home screen, nudge the camera so the trophy sits in the gap between the title and the Gaffer, whatever the screen size
+ if(TROPHY_Y!=null&&!falling&&!$("home").classList.contains("hide")){var hs=$("hsp").getBoundingClientRect();if(hs.height>40){var lb=$("trn").getBoundingClientRect().bottom,want=((lb+hs.bottom)/2)/PX+2,d=want-TROPHY_Y;if(Math.abs(d)>.6){cam=camT=Math.max(TOP-900,Math.min(TOP,cam+d/((H-2)/520)*.9))}}}
  _p=(H-2)/520;_y0=Math.round((H-2)*.62)+1;var ex=scn(cam)*_p,fl=Math.floor(ex),off=Math.round((ex-fl)*PX);_cs=fl/_p;if(off!==_off){_off=off;cv.style.transform=off?"translate3d(0,"+off+"px,0)":"translate3d(0,0,0)"}
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle="#0a3d57";g.fillRect(0,0,W,H);
  g.save();if(shake>.3)g.translate(Math.round((Math.random()-.5)*shake/PX),Math.round((Math.random()-.5)*shake/PX));
@@ -1090,7 +1092,7 @@ function move(to,dur){return new Promise(function(done){var from=cam,e=0,last=pe
  (function st(now){e+=(now-last)/1000*(ff?8:1);last=now;var u=Math.min(1,e/dur),s=u*u*u*(u*(u*6-15)+10);cam=from+(to-from)*s;
   $("ds").textContent=Math.round(cam).toLocaleString("en-GB")+" m";setProg(cam);if(u<1)requestAnimationFrame(st);else done()})(last)})}
 var TOP=TH[9]*10,falling=false;
-function home(){cam=camT=TOP-95;explore=true;falling=false;$("envn").classList.add("hide");setProg(cam);show(["home"]);$("hd").textContent=DATE.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+function home(){if($("trn"))$("trn").textContent=TROPHIES[trophyOf()].toUpperCase();cam=camT=TOP-95;explore=true;falling=false;$("envn").classList.add("hide");setProg(cam);show(["home"]);$("hd").textContent=DATE.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
  var s=S.stats;$("stk").textContent=s.streak?"Streak: "+s.streak+(s.streak>1?" days":" day"):"";
  $("play").textContent=S.done&&S.done.day===day?"See today’s result":S.cur&&S.cur.res.length?"Resume":"Kick off"}
 function ask(){var i=S.cur.res.length;if(i>=7)return finish();busy=false;ff=false;explore=false;$("envn").classList.add("hide");tries=[];$("msg").textContent="";cam=metres();setProg(cam);show(["ask","top"]);
