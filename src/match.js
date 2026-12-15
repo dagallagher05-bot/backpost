@@ -44,8 +44,8 @@ var EQUIV = [
   ["uae", "united arab emirates"],
   ["manchester united", "man united", "man u", "man utd", "manchester utd", "mufc"],
   ["manchester city", "man city", "mcfc"],
-  ["tottenham hotspur", "tottenham", "spurs", "thfc"],
-  ["wolverhampton wanderers", "wolves"],
+  ["tottenham hotspur", "tottenham", "thfc"],
+  ["wolverhampton wanderers", "wolverhampton"],
   ["paris saint germain", "psg", "paris sg"],
   ["bayern munich", "bayern", "bayern munchen", "fc bayern"],
   ["inter milan", "inter", "internazionale"],
@@ -86,6 +86,7 @@ function prepare(q) {
       });
       var parts = norm(names[0]).split(" ");
       e.last = parts.length > 1 ? parts[parts.length - 1] : null;
+      e.words = parts.length > 1 ? parts.filter(function (w) { return w.length >= 6 && !GENERIC[w]; }) : [];
       entries.push(e);
     });
   });
@@ -96,7 +97,10 @@ function prepare(q) {
     if (own.length && own.length < byKey[k].length) byKey[k] = own;
   });
   var near = String(q.near || "").split(";").map(function (x) { return squash(norm(x)); }).filter(Boolean);
-  q._p = { entries: entries, byKey: byKey, near: near };
+  // Part-of-a-name matching only makes sense for names of people, teams and
+  // places, not for questions asking for a sport, term or position.
+  var loose = !TERMS.test(q.q || "");
+  q._p = { entries: entries, byKey: byKey, near: near, loose: loose };
   return q._p;
 }
 
@@ -115,9 +119,10 @@ function buildUniverse(questions) {
 }
 
 // ---- matching -------------------------------------------------------------
-// Returns { e: entry }  when the guess is accepted,
-//         { amb: true } when it fits more than one answer ("Keane"),
-//         null          when it is wrong.
+// Returns { e: entry }    when the guess is accepted,
+//         { amb: true }   when it fits two to four answers ("Keane"),
+//         { vague: true } when it fits more than four ("United" for Premier League clubs),
+//         null            when it is wrong.
 function match(q, raw, universe) {
   var P = prepare(q), n = norm(raw);
   if (!n) return null;
@@ -129,14 +134,23 @@ function match(q, raw, universe) {
   if (hits.length === 1) return { e: hits[0] };
   if (hits.length > 1) return amb(hits);
 
-  // 2. the end of a longer name, when exactly one answer ends that way
-  //    ("Shearer", "Van Persie", "Patriots", "76ers"). Two or more = ambiguous.
-  if (n.length >= 3) {
+  // 2. part of a longer name: the end ("Shearer", "Van Persie", "76ers"), or
+  //    any whole word or words of it ("United", "Aston", "Saint Germain").
+  //    One answer = accepted, two to four = "which one?", more = too vague.
+  if (P.loose && n.length >= 3 && gwOk(n)) {
     var tail = P.entries.filter(function (e) {
       return e.keys.some(function (k) { return k.length > n.length && k.slice(-n.length - 1) === " " + n; });
     });
     if (tail.length === 1) return { e: tail[0] };
-    if (tail.length > 1) return amb(tail);
+    if (tail.length > 1) return tail.length > 4 ? { vague: true } : amb(tail);
+  }
+  var gw = n.split(" ");
+  if (P.loose && sq.length >= 4 && gwOk(n)) {
+    var part = P.entries.filter(function (e) {
+      return e.keys.some(function (k) { return k.indexOf(" ") > -1 && k !== n && hasWords(k.split(" "), gw); });
+    });
+    if (part.length === 1) return { e: part[0] };
+    if (part.length > 1) return part.length > 4 ? { vague: true } : amb(part);
   }
 
   // 3. small typos, never on numbers or short words
@@ -144,21 +158,27 @@ function match(q, raw, universe) {
   var tol = tolerance(sq.length);
   if (!tol) return null;
   if (universe && universe[sq]) return null;          // a real, different answer
+  // Whole names first ("Tenis" is Tennis, not Table Tennis), then single words.
   var best = null, bd = 99, tie = false;
+  function consider(e, k) {
+    if (k[0] !== sq[0]) return;                          // first letter must agree
+    var d = dl(k, sq);
+    if (d < bd) { bd = d; best = e; tie = false; }
+    else if (d === bd && e !== best) tie = true;
+  }
   P.entries.forEach(function (e) {
     e.keys.forEach(function (k) {
       if (k.indexOf(" ") > -1 || k.length < 5) return;  // compare squashed forms only
-      if (k[0] !== sq[0]) return;                        // first letter must agree
-      var d = dl(k, sq);
-      if (d < bd) { bd = d; best = e; tie = false; }
-      else if (d === bd && e !== best) tie = true;
+      consider(e, k);
     });
-    // surname typo ("Mesi")
-    if (e.last && e.last.length >= 5 && e.last[0] === sq[0]) {
-      var d2 = dl(e.last, sq);
-      if (d2 < bd) { bd = d2; best = e; tie = false; } else if (d2 === bd && e !== best) tie = true;
-    }
   });
+  if (!best || bd > tol || tie) {
+    best = null; bd = 99; tie = false;
+    P.entries.forEach(function (e) {
+      if (e.last && e.last.length >= 5) consider(e, e.last);  // surname typo ("Mesi")
+      if (P.loose) e.words.forEach(function (w) { if (w !== e.last) consider(e, w); });  // "Untied", "Hotspurs"
+    });
+  }
   if (!best || bd > tol || tie) return null;
   for (var i = 0; i < P.near.length; i++) if (dl(P.near[i], sq) <= bd) return null;
   return { e: best };
@@ -200,6 +220,24 @@ function suggest(q, raw, universe) {
   });
   if (!best || tie || bd > lim) return null;
   return best.n;
+}
+
+// Words too general to pick out one answer on their own.
+var GENERIC = Object.create(null);
+("the and of a an de da do dos das del della di du des la le les el los las van von der den ter saint san santa " +
+ "cup trophy stadium park arena field ground grounds open race stakes world grand national international " +
+ "championship championships games game club team sport sports board council committee federation union association " +
+ "football soccer rugby hockey snooker golf tennis cricket basketball baseball racing boxing centre center challenge plate").split(" ").forEach(function (w) { GENERIC[w] = 1; });
+function gwOk(n) { return n.split(" ").some(function (w) { return !GENERIC[w]; }); }
+var TERMS = /\b(an? (ball |water |racket |combat |\w+ )?sport|sport (or|at|with|played|where|that|added)|sports (film|video|documentary)|terms?|positions?|events?|disciplines?|piece of|type of|way a|something|colour|number on|strokes?|weight class|equipment|kit|apparatus|jersey|classification|film|documentary|video game|game series|promotion|governing body|series or championship|feature|score on a hole|nickname)\b/i;
+// Does the list of words w contain the words g, next to each other and in order?
+function hasWords(w, g) {
+  for (var i = 0; i + g.length <= w.length; i++) {
+    var ok = true;
+    for (var j = 0; j < g.length; j++) if (w[i + j] !== g[j]) { ok = false; break; }
+    if (ok) return true;
+  }
+  return false;
 }
 
 function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }); }

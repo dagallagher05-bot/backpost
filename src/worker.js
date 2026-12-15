@@ -150,6 +150,7 @@ async function guess(env, b, country) {
   const text = str(b.text, 80) || "";
   const r = match(q, text, UNIVERSE);
   if (!r) return json({ hit: null, sug: suggest(q, text, UNIVERSE) });
+  if (r.vague) return json({ vague: true });
   if (r.amb) return json({ amb: true, opts: r.opts });
   const ms = int(b.ms, 0, 600000);
   if (!b.ns) await env.DB.prepare(
