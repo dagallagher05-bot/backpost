@@ -54,3 +54,6 @@ Branch: `launch-prep` (local only, not pushed). Started 14 Dec 2026, 23:10.
 - Long cache for fonts and icons.
 - Terms: leagues section (nicknames, removing abuse). Privacy: leagues section and retention. Meta descriptions and canonical links on terms/privacy, noindex on the 404 page.
 - README: one-time database step for leagues, how to run each test, analytics and rarity scripts.
+
+## Final run (15 Dec 2026, just after midnight, on the first real scheduled day)
+npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game browser 39: all passed. Committed on local branch `launch-prep`; nothing pushed or deployed.
