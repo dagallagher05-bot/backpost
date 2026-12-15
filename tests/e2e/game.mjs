@@ -55,7 +55,7 @@ const expect = plan.reduce((a, t, i) => a + (t && by[ids[i]].a[t] ? t : 0), 0);
 ok(d.score === expect && d.hist === expect, `score ${d.score} = ${expect}`);
 ok(d.streak === 4 && d.played === 4, "streak carried on from yesterday (3 -> 4)");
 ok(d.log === 7, "Scout logged 7 questions");
-ok(await p.evaluate(() => { const i = document.querySelector("#res .gv img"); return !!i && i.complete && i.naturalWidth > 0; }), "the Gaffer gives his verdict on the results screen");
+ok(await p.waitForFunction(() => { const i = document.querySelector("#res .gv img"); return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).then(() => true, () => false), "the Gaffer gives his verdict on the results screen");
 ok(await p.evaluate(() => { const i = document.querySelector("#hgaf img"); return !!i && i.naturalWidth > 0; }), "the Gaffer is on the home screen");
 await p.waitForTimeout(1500);
 await p.screenshot({ path: SHOTS + "results.png", fullPage: false });
@@ -70,6 +70,13 @@ ok(/https:\/\/backpost\.io\/r\/\d{4}-[0-6]{7}/.test(shared), "share text has a b
   await f.goto(BASE + "/r/" + code); await f.waitForTimeout(1500);
   const ch = await f.evaluate(() => S.chal && S.chal.score);
   ok(ch === expect, `opening the link sets the sharer's ${expect} as today's challenge (${ch})`); await f.context().close(); }
+// without a share sheet (computers, previews) a list of apps appears instead
+await p.evaluate(() => { window.__ns = navigator.share; navigator.share = undefined; });
+await p.click("#shb"); await p.waitForSelector(".apps");
+{ const hrefs = await p.$$eval(".apps a", (a) => a.map((x) => x.href)); ok(hrefs.length === 5 && hrefs[0].startsWith("https://wa.me/") && hrefs[0].includes("backpost.io%2Fr%2F"), "no share sheet: WhatsApp, Messages, X, Facebook and Email options with the link"); }
+await p.screenshot({ path: SHOTS + "share-menu.png" });
+await p.evaluate(() => { navigator.share = window.__ns; }); await p.click("#mc"); await p.waitForTimeout(300);
+await p.click("#play"); await p.waitForSelector("#res:not(.hide)");
 await p.click("#shp"); await p.waitForSelector("#shi");
 ok(await p.evaluate(() => document.getElementById("shi").src.startsWith("data:image/png")), "score picture made");
 await p.click("#sh5"); await p.waitForTimeout(300);
@@ -80,7 +87,12 @@ ok(after.done && after.streak === 4 && /result/i.test(after.btn), "progress and 
 await p.click("#st"); await p.waitForSelector("#shr");
 { const t = await p.textContent("#mod"); ok(/Your Stats/.test(t) && /scout report/i.test(t) && /played/.test(t), "Stats shows stats and the Gaffer's scout report together"); }
 await p.click("#shr"); ok(await p.evaluate(() => S.noshare === true), "answer sharing switch works"); await p.click("#shr");
+ok((await p.$$("#cab>div")).length === 5 && (await p.$$("#cab .tic")).length === 5, "trophy cabinet shows all five trophies");
 await p.click("#mc"); await p.waitForTimeout(300);
+// winning a trophy: it shows in the cabinet
+await p.evaluate(() => { S.cab = { "The Stanley Cup": 2 }; save(); }); await p.click("#st"); await p.waitForSelector("#cab");
+ok((await p.$$("#cab .got")).length === 1 && /×2/.test(await p.textContent("#cab")), "a won trophy shows in colour with how many times");
+await p.screenshot({ path: SHOTS + "cabinet.png" }); await p.click("#mc"); await p.waitForTimeout(300);
 // a missed day resets the streak
 await p.evaluate(() => { S.stats.last = new Date(Date.parse(day) - 2 * 864e5).toISOString().slice(0, 10); S.stats.streak = 9; S.done = null; S.cur = null; save(); });
 await p.reload(); await p.waitForTimeout(800);

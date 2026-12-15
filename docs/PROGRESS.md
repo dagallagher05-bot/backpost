@@ -94,3 +94,10 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - 40 questions reworded to name the exact competition (e.g. "the Open Championship (golf's British Open)", "men's FIFA World Cup", "the Masters (golf, at Augusta)", "the US Open tennis singles title", "England's men's football team", "the Grand National at Aintree"). Answers unchanged.
 - Share message and link card no longer include the coloured squares. The Gaffer icon background is now pitch green instead of yellow.
 - Tests: answers 13,453, API 68, game browser 48, leagues 13. All passing.
+
+## 15 Dec, 11:00: share menu, trophy of the day, trophy cabinet
+- Share / Challenge / league invites open the phone's own share sheet (pick any app). Where there isn't one (computers, the Claude preview), a BACK POST share menu appears instead: message preview with the Gaffer's face, WhatsApp, Messages, X, Facebook, Email, Copy link. The "Share" button is now just "Share".
+- The share picture now has the Gaffer at the bottom: "Think you can beat that?"
+- Trophy is now the trophy of the day (same for everyone, rotating through the five), sitting lower so it no longer crowds the title (checked on iPhone 13 and SE).
+- Reach the summit (500+) to win the day's trophy: results say "You won the Claret Jug!", and Stats has a trophy cabinet showing all five (greyed until won, with "x2" etc.).
+- Tests: game browser 51/51 (new: share menu links, cabinet), leagues 13/13 earlier in this session, answer checks 13,453.

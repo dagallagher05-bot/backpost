@@ -282,6 +282,10 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 .qc{margin:-8px 0 12px;font-size:15px;opacity:.7;letter-spacing:.3px}
 #home{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#home .hsp{flex:1 1 auto;min-height:110px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
 @media (max-height:500px){#home .hsp{display:none}}
+.sprev{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;margin:10px 0;text-align:left}.sprev img{flex:none;border-radius:8px;background:#2e8e42}.sprev p{margin:0;font-size:15px;line-height:1.35}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.app{display:block;text-align:center;padding:12px 8px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font:700 12px var(--disp);letter-spacing:1px}.app:last-child{grid-column:1/-1}
+.cab{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cab>div{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 2px;text-align:center}.cab .tic{width:42px;height:44px;image-rendering:pixelated;filter:grayscale(1) brightness(.35)}.cab .got .tic{filter:none}.cab small{display:block;font-size:10px;line-height:1.15;opacity:.8;min-height:23px}.cab b{font:700 10px var(--disp);color:var(--gold)}.cab div:not(.got) b{opacity:.4}
+.twon{display:flex;align-items:center;gap:10px;background:rgba(255,210,63,.12);border:1px solid rgba(255,210,63,.4);border-radius:10px;padding:8px 10px;margin:8px 0;text-align:left}.twon .tic{width:48px;height:50px;image-rendering:pixelated}.twon p{margin:0;font-size:15px}
 </style>
 </head>
 <body>
@@ -543,7 +547,7 @@ Q.forEach(function(q){q.e=[];for(var p in q.a)q.a[p].split(";").forEach(function
 function lonParts(){try{var p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{day:p.year+"-"+p.month+"-"+p.day,secs:+p.hour*3600+ +p.minute*60+ +p.second}}catch(e){var d=new Date();return{day:d.toISOString().slice(0,10),secs:d.getUTCHours()*3600+d.getUTCMinutes()*60+d.getUTCSeconds()}}}
 function localDay(){return lonParts().day}
 var day,DK,DATE,DSH,DN;
-function applyDay(d){day=d;DK=day.slice(5,7)+day.slice(8,10);DATE=new Date(Date.parse(day+"T12:00:00"));DSH=DATE.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});DN=Math.max(1,Math.floor((Date.parse(day)-Date.parse("2026-12-15"))/864e5)+1)}
+function applyDay(d){day=d;DK=day.slice(5,7)+day.slice(8,10);DATE=new Date(Date.parse(day+"T12:00:00"));DSH=DATE.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});DN=Math.max(1,Math.floor((Date.parse(day)-Date.parse("2026-12-15"))/864e5)+1);if(typeof trophyOf==="function")TROPHY=trophyOf()}
 applyDay(localDay());
 function midGame(){return busy||!!(S&&S.cur&&S.cur.day===day&&S.cur.res.length&&S.cur.res.length<7)}
 // Online, the server says when the next day starts (so a phone clock that is a few minutes out cannot cause reload loops)
@@ -958,7 +962,10 @@ function eRink(t){
 }
 
 // The summit trophy: one of five famous (pre-1929, out-of-copyright) designs, picked at random each visit
-var TROPHIES=["The Claret Jug","The Sam Maguire Cup","The Stanley Cup","The Wimbledon Trophy","The FA Cup"],TROPHY=Math.floor(Math.random()*TROPHIES.length);
+var TROPHIES=["The Claret Jug","The Sam Maguire Cup","The Stanley Cup","The Wimbledon Trophy","The FA Cup"],TROPHY=0;
+function trophyOf(){return ((DN-1)%5+5)%5}
+// a small picture of trophy i, for the trophy cabinet
+function trophyIcon(i){var c=document.createElement("canvas");c.width=30;c.height=31;c.className="tic";var keep=g,kt=TROPHY;g=c.getContext("2d");TROPHY=i;try{drawTrophy(15,30)}catch(e){}g=keep;TROPHY=kt;return c}
 function drawTrophy(cx,tb){
  var SV=["#ffffff","#e3e9f0","#b9c3cf","#7d8896","#4f5966"],GD=["#fff7c9","#ffe27a","#ffd23f","#d99a10","#a66f05"];
  // one row of metal, lit from the left
@@ -1074,7 +1081,7 @@ function move(to,dur){return new Promise(function(done){var from=cam,e=0,last=pe
  (function st(now){e+=(now-last)/1000*(ff?8:1);last=now;var u=Math.min(1,e/dur),s=u*u*u*(u*(u*6-15)+10);cam=from+(to-from)*s;
   $("ds").textContent=Math.round(cam).toLocaleString("en-GB")+" m";setProg(cam);if(u<1)requestAnimationFrame(st);else done()})(last)})}
 var TOP=TH[9]*10,falling=false;
-function home(){cam=camT=TOP-150;explore=true;falling=false;$("envn").classList.add("hide");setProg(cam);show(["home"]);$("hd").textContent=DATE.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+function home(){cam=camT=TOP-95;explore=true;falling=false;$("envn").classList.add("hide");setProg(cam);show(["home"]);$("hd").textContent=DATE.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
  var s=S.stats;$("stk").textContent=s.streak?"Streak: "+s.streak+(s.streak>1?" days":" day"):"";
  $("play").textContent=S.done&&S.done.day===day?"See today’s result":S.cur&&S.cur.res.length?"Resume":"Kick off"}
 function ask(){var i=S.cur.res.length;if(i>=7)return finish();busy=false;ff=false;explore=false;$("envn").classList.add("hide");tries=[];$("msg").textContent="";cam=metres();setProg(cam);show(["ask","top"]);
@@ -1123,7 +1130,7 @@ async function submit(txt,timeout){if(busy||(inflight&&!timeout))return;
  tone(440,.06,"square",.04);show(["top"]);await sleep(220);if(lastQ)finish();else ask()}
 function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.reduce(function(a,b){return a+b.p},0),st=S.stats;
  if(S.cur){var pre={streak:st.streak,last:st.last,played:st.played,best:st.best},y=new Date(Date.parse(day)-864e5).toISOString().slice(0,10);st.streak=st.last===y?st.streak+1:1;st.last=day;st.played++;
-  var pb=pre.played>0&&sc>st.best;st.best=Math.max(st.best,sc);S.done={day:day,res:r,score:sc,pb:pb,pre:pre};S.hist=S.hist||{};S.hist[day]=sc;S.first=S.first||day;if(ONLINE)post("/api/finish",{first:S.first,lt:lgTokens()}).then(function(x){if(x&&S.done&&S.done.day===day){S.done.sent=1;save()}});S.cur=null;save();if(pb||sc>=500)burst("#ffd23f",90),tone(784,.5,"triangle",.08,.1),tone(1046,.6,"triangle",.08,.3)}
+  var pb=pre.played>0&&sc>st.best;st.best=Math.max(st.best,sc);TROPHY=trophyOf();var won=sc>=500;if(won){S.cab=S.cab||{};var tk=TROPHIES[TROPHY];S.cab[tk]=(S.cab[tk]||0)+1}S.done={day:day,res:r,score:sc,pb:pb,pre:pre};S.hist=S.hist||{};S.hist[day]=sc;S.first=S.first||day;if(ONLINE)post("/api/finish",{first:S.first,lt:lgTokens()}).then(function(x){if(x&&S.done&&S.done.day===day){S.done.sent=1;save()}});S.cur=null;save();if(pb||sc>=500)burst("#ffd23f",90),tone(784,.5,"triangle",.08,.1),tone(1046,.6,"triangle",.08,.3)}
  var m=sc*10,env=ENV[envOf(Math.min(m,6999))],ok=r.filter(function(x){return x.p}),ob=ok.slice().sort(function(a,b){return b.p-a.p})[0],em=r.map(function(x){return x.p?TN[x.p][2]:"⬛"}).join(" ");
  var SL="https://backpost.io/r/"+DK+"-"+r.map(function(x){return Math.max(0,[0,10,25,45,70,100,150].indexOf(x.p))}).join("");
  // Share message (the link itself shows the Gaffer's face as the preview)
@@ -1135,13 +1142,13 @@ function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.redu
  cl=ch?(sc>ch.score?"You beat your friend's "+ch.score+" by "+(sc-ch.score)+".":sc===ch.score?"Level with your friend on "+ch.score+".":(ch.score-sc)+" short of your friend's "+ch.score+"."):"";
  var cmsg="I got "+sc+" on today's BACK POST. Beat it.",ctxt=cmsg+"\n"+SL;
  cam=camT=Math.min(m,TOP);explore=true;$("envn").classList.add("hide");setProg(m);show(["res"]);
- $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+'<div class="gv"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="76" height="76"><p><small>THE GAFFER</small>'+gafLine(sc,ok.length)+'</p></div>'+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share score</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+(API?'<button class="g" id="lgr">'+(S.leagues.length?'League tables':'Start a league with friends')+'</button>':'')+''+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
- $("chb").onclick=async function(){var b=$("chb");ev("challenge");try{if(navigator.share){await navigator.share({title:"BACK POST",text:cmsg,url:SL});b.textContent="Challenge sent"}else{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}catch(e2){b.textContent="Couldn't copy here"}}};
+ $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+'<div class="gv"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="76" height="76"><p><small>THE GAFFER</small>'+gafLine(sc,ok.length)+'</p></div>'+(won?'<div class="twon"><span id="twi"></span><p><b>You won '+esc(TROPHIES[TROPHY])+'!</b> It\'s in your trophy cabinet in Stats.</p></div>':'')+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+(API?'<button class="g" id="lgr">'+(S.leagues.length?'League tables':'Start a league with friends')+'</button>':'')+''+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
+ $("chb").onclick=function(){ev("challenge");shareOut({msg:cmsg,url:SL,title:"Challenge a friend"}).then(function(x){if(x==="shared")$("chb").textContent="Challenge sent"})};
  $("shp").onclick=function(){shareModal(r,sc,m,env,ok,ob,txt)};
- $("shb").onclick=async function(){var b=$("shb");ev("share_text");try{if(navigator.share){await navigator.share({title:"BACK POST",text:msg,url:SL});return}await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e2){shareModal(r,sc,m,env,ok,ob,txt)}}};
+ $("shb").onclick=function(){ev("share_text");shareOut({msg:msg,url:SL,title:"Share your score"})};
  var ax=$("a2x");if(ax)ax.onclick=function(){S.a2hs=1;save();var t=$("a2t");if(t)t.remove()};
  (function(){var e=document.querySelector("#res .big");if(!e||RM)return;var t0=performance.now(),sm=e.querySelector("small"),sh=sm?sm.outerHTML:"";(function f(t){var k=Math.min(1,(t-t0)/900),v=Math.round(sc*(1-Math.pow(1-k,3)));e.innerHTML=v+sh;if(k<1)requestAnimationFrame(f)})(t0)})();
- $("hm").onclick=home;if($("lgr"))$("lgr").onclick=function(){S.leagues.length===1?lgBoard(0,"today"):leagues()};if($("rpl"))$("rpl").onclick=replay;cd();clearInterval(window.cdI);window.cdI=setInterval(cd,1000)}
+ if($("twi"))$("twi").appendChild(trophyIcon(TROPHY));$("hm").onclick=home;if($("lgr"))$("lgr").onclick=function(){S.leagues.length===1?lgBoard(0,"today"):leagues()};if($("rpl"))$("rpl").onclick=replay;cd();clearInterval(window.cdI);window.cdI=setInterval(cd,1000)}
 // The Gaffer's verdict on today's game (never mentions answers)
 function gafLine(sc,ok){if(!ok)return"Nil points. We'll be talking about this in the dressing room.";
  return sc<100?"Long way back from here. Same time tomorrow, and bring your boots.":sc<200?"You're on the bench. Show me something rare tomorrow.":sc<300?"Decent shift. Now stop giving me the obvious ones.":sc<400?"That's a captain's performance. I'm writing your name down.":sc<500?"Now we're talking. That's going in the notebook.":sc<600?"Some of those I had to look up myself.":sc<800?"Forty years in this game. Never seen the like.":"Top of the mountain. Take a bow, then do it all again tomorrow."}
@@ -1175,7 +1182,18 @@ function buildCard(r,sc,m,env,ok,ob){
   g2.font="46px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";g2.textAlign="center";g2.textBaseline="middle";g2.fillStyle="#000";g2.fillText(IC[q.p||0],xx+sq/2,yy+sq/2+3)});
  px(ob?"RAREST: "+TN[ob.p][0]+"  ·  "+ob.p+" PTS":"NO ANSWERS LANDED",540,925,34,ob?TN[ob.p][1]:"#ffd23f",0,0,0);
  px(ok.length+"/7 CORRECT  ·  BACKPOST.IO",540,975,30,"#ffffff",0,0,0);
+ if(GIMG.complete&&GIMG.naturalWidth){g2.imageSmoothingEnabled=true;g2.drawImage(GIMG,80,1060,250,250);g2.fillStyle="rgba(8,10,24,.82)";g2.fillRect(350,1120,650,130);g2.strokeStyle="#ffd23f";g2.lineWidth=6;g2.strokeRect(353,1123,644,124);px("THINK YOU CAN",675,1163,44,"#ffffff",0,0,0);px("BEAT THAT?",675,1213,44,"#ffd23f",0,0,0)}
  return big}
+
+// Share: the phone's own share sheet (WhatsApp, Messages, Instagram...) when there is one;
+// otherwise (computers, or inside a preview) our own list of apps. The link shows the Gaffer's face when it's sent.
+function shareOut(o){
+ if(navigator.share)return navigator.share({title:"BACK POST",text:o.msg,url:o.url}).then(function(){return"shared"},function(e){if(e&&e.name==="AbortError")return"cancel";appList(o);return"menu"});
+ appList(o);return Promise.resolve("menu")}
+function appList(o){var full=o.msg+"\n"+o.url,t=encodeURIComponent(full),u=encodeURIComponent(o.url),m=encodeURIComponent(o.msg);
+ var A=[["WhatsApp","https://wa.me/?text="+t,"#25d366"],["Messages","sms:?&body="+t,"#34c759"],["X","https://twitter.com/intent/tweet?text="+m+"&url="+u,"#000000"],["Facebook","https://www.facebook.com/sharer/sharer.php?u="+u,"#1877f2"],["Email","mailto:?subject="+encodeURIComponent("BACK POST")+"&body="+t,"#6b7a90"]];
+ modal('<b>'+esc(o.title||"Share")+'</b><div class="sprev"><img src="'+GAF.h+'" alt="" width="44" height="44"><p>'+esc(o.msg).replace(/\n/g,"<br>")+'</p></div><div class="apps">'+A.map(function(a){return'<a class="app" href="'+a[1]+'" target="_blank" rel="noopener" style="--ac:'+a[2]+'">'+a[0]+'</a>'}).join("")+'</div><button id="cpl">Copy link</button><p id="cpm" class="note" role="status" style="min-height:20px"></p>');$("mc").className="g";
+ $("cpl").onclick=function(){var d=function(x){$("cpm").textContent=x};try{navigator.clipboard.writeText(full).then(function(){d("Copied. Paste it into any chat and the Gaffer's face shows up with it.")},function(){d("Couldn't copy here. Long-press the link: "+o.url)})}catch(e){d(o.url)}}}
 async function shareModal(r,sc,m,env,ok,ob,txt){
  try{await Promise.race([document.fonts.load("700 60px Silkscreen"),document.fonts.load("700 40px 'Pixelify Sans'"),new Promise(function(z){setTimeout(z,900)})])}catch(e){}
  var cvs=buildCard(r,sc,m,env,ok,ob),url=cvs.toDataURL("image/png"),blob=null;
@@ -1215,9 +1233,11 @@ $("how").onclick=function(){
 // Stats and the Gaffer's Scout report share one screen
 function statsParts(){var s=S.stats,H=S.hist||{},d=[],i,t=Date.parse(day);for(i=6;i>=0;i--)d.push(new Date(t-i*864e5).toISOString().slice(0,10));var vals=d.map(function(k){return H[k]}),done=vals.filter(function(v){return v!=null}),avg=done.length?Math.round(done.reduce(function(a,b){return a+b},0)/done.length):0;
  var bars='<div class="hist">'+d.map(function(k,i){var v=vals[i];return'<div><i style="height:'+(v!=null?Math.max(4,Math.round(v/1050*100)):2)+'px;background:'+(v!=null?'var(--gold)':'#2a3550')+'"></i><small>'+(v!=null?v:"-")+'</small></div>'}).join("")+'</div>';
- return{top:'<div class="gr"><div><span>'+s.played+'</span>played</div><div><span>'+s.best+'</span>best</div><div><span>'+s.streak+'</span>streak</div><div><span>'+avg+'</span>7-day avg</div></div><p style="margin:12px 0 4px">Last 7 days</p>'+(done.length?bars:'<p style="opacity:.7;margin:0 0 8px">Play today\'s seven to start your history.</p>'),
+ var cab=S.cab||{};var cabH='<h3 style="font:700 13px var(--disp);letter-spacing:1px;color:var(--gold);margin:16px 0 6px">Trophy cabinet</h3><div class="cab" id="cab">'+TROPHIES.map(function(n,i){var k=cab[n]||0;return'<div class="'+(k?"got":"")+'" data-i="'+i+'" aria-label="'+esc(n)+(k?': won '+k+(k>1?' times':' time'):': not won yet')+'"><span class="tslot"></span><small>'+esc(n.replace(/^The /,""))+'</small><b>'+(k?(k>1?"×"+k:"Won"):"-")+'</b></div>'}).join("")+'</div><p class="note" style="margin:4px 0 0">Reach the summit (500 points) to win the day\'s trophy. Today: '+esc(TROPHIES[trophyOf()])+'.</p>';
+ return{cab:cabH,top:'<div class="gr"><div><span>'+s.played+'</span>played</div><div><span>'+s.best+'</span>best</div><div><span>'+s.streak+'</span>streak</div><div><span>'+avg+'</span>7-day avg</div></div><p style="margin:12px 0 4px">Last 7 days</p>'+(done.length?bars:'<p style="opacity:.7;margin:0 0 8px">Play today\'s seven to start your history.</p>'),
   bottom:'<p style="margin:16px 0 0;font-size:14px;opacity:.8">Your stats live on this device only. Sharing anonymous answers helps us work out how rare each answer is: no names, emails or tracking across days. <a href="/privacy" style="color:#fff">Privacy</a></p><button class="g" id="shr">'+(S.noshare?"Answer sharing: off":"Answer sharing: on")+'</button>'}}
-function wireShare(){var b=$("shr");if(b)b.onclick=function(){S.noshare=!S.noshare;save();this.textContent=S.noshare?"Answer sharing: off":"Answer sharing: on"}}
+function fillCab(){document.querySelectorAll("#cab>div").forEach(function(d){var c=trophyIcon(+d.dataset.i);d.querySelector(".tslot").appendChild(c)})}
+function wireShare(){fillCab();var b=$("shr");if(b)b.onclick=function(){S.noshare=!S.noshare;save();this.textContent=S.noshare?"Answer sharing: off":"Answer sharing: on"}}
 $("st").onclick=function(){scout()};
 
 var SG={"GAELIC FOOTBALL":"GAA","HURLING":"GAA","FORMULA 1":"MOTORSPORT","OLYMPIC HISTORY":"OLYMPICS","SPORT":"GENERAL","SPORTS FILMS":"FILM & TV","DOCUMENTARIES":"FILM & TV","STICK SPORTS":"GENERAL","BIG EVENTS":"GENERAL","COMBAT SPORTS":"BOXING & FIGHTING","BOXING":"BOXING & FIGHTING","MMA":"BOXING & FIGHTING"};
@@ -1226,7 +1246,7 @@ function scout(){var L=(S.log||[]).filter(function(x){return x&&x.s}),n=L.length
  function cap(w){if(/^(GAA|MMA|NFL|NBA|F1)$/.test(w))return w;return w.toLowerCase().replace(/(^|[\s&])\w/g,function(c){return c.toUpperCase()})}
  L.forEach(function(x){var g=SG[x.s]||x.s;G[g]=G[g]||{q:0,p:0,h:0};G[g].q++;G[g].p+=x.p;if(x.p)G[g].h++;var t=x.t==="history"?"History":"General";T[t]=T[t]||{q:0,p:0,h:0};T[t].q++;T[t].p+=x.p;if(x.p)T[t].h++;tot+=x.p;if(x.p)hit++});
  var rows=Object.keys(G).map(function(k){var g=G[k];return{k:k,q:g.q,avg:g.p/g.q,hr:g.h/g.q}}),min=n>=35?3:2,ranked=rows.filter(function(r){return r.q>=min}).sort(function(a,b){return b.avg-a.avg||b.q-a.q});
- var SP=statsParts(),h='<div class="sco"><div class="ghd"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="56" height="56"><div><b>Your Stats</b><p class="note" style="margin:2px 0 0">And the Gaffer\'s notes on you</p></div></div>'+SP.top;
+ var SP=statsParts();SP.top+=SP.cab;var h='<div class="sco"><div class="ghd"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="56" height="56"><div><b>Your Stats</b><p class="note" style="margin:2px 0 0">And the Gaffer\'s notes on you</p></div></div>'+SP.top;
  if(!n){modal(h+SP.bottom+'</div>');wireShare();return}
  h+='<h3>The Gaffer\'s scout report</h3>';
  var best=ranked[0],arch=n<21?"Still being scouted":(best&&best.avg>=20&&ranked.length>2&&best.avg>ranked[ranked.length-1].avg*1.6?ARCH[best.k]||"The "+cap(best.k)+" Specialist":"The All-Rounder");
@@ -1309,7 +1329,7 @@ function lgBoard(i,tab,fresh){var L=S.leagues[i];if(!L)return leagues();
   $("t1").onclick=function(){lgBoard(i,"today")};$("t2").onclick=function(){lgBoard(i,"week")};$("lgb").onclick=leagues;
   if($("lgrp"))$("lgrp").onclick=function(){lgRepost();setTimeout(function(){lgBoard(i,tab)},700)};
   var lmsg="Join my BACK POST league \""+L.name+"\". Seven sports questions a day, one table for all of us.",txt=lmsg+"\n"+link;
-  $("lgsh").onclick=async function(){ev("league_invite");try{if(navigator.share){await navigator.share({title:"BACK POST",text:lmsg,url:link});return}await navigator.clipboard.writeText(txt);$("lgm").textContent="Invite copied. Paste it to your friends."}catch(e){if(e&&e.name==="AbortError")return;$("lgm").textContent="Couldn't copy here. The code is "+lgCode(L.code)+"."}};
+  $("lgsh").onclick=function(){ev("league_invite");shareOut({msg:lmsg,url:link,title:"Invite to "+L.name})};
   $("lgdev").onclick=async function(){var u="https://backpost.io/#lt="+L.tok;try{await navigator.clipboard.writeText(u);$("lgm").textContent="Link copied. Open it on your other phone or computer. Keep it to yourself: anyone with it plays as you in this league."}catch(e){$("lgm").textContent="Couldn't copy here."}};
   $("lglv").onclick=function(){var b=$("lglv");if(!b.dataset.c){b.dataset.c=1;b.textContent="Tap again to leave "+L.name;return}
    lgPost("leave",{token:L.tok}).then(function(r){if(r.s===200||r.s===403){S.leagues.splice(i,1);save();leagues()}else $("lgm").textContent=lgErr(r)})};
@@ -1326,6 +1346,7 @@ function welcome(){S.intro=1;save();
  modal('<div class="ghd"><img src="'+GAF.h+'" alt="The Gaffer" width="56" height="56"><div><b>Welcome to BACK POST</b><p class="note" style="margin:2px 0 0">I\'m the Gaffer. Here\'s how it works.</p></div></div><ol class="wel"><li><b>Seven sports questions a day.</b> Same for everyone, 25 seconds each.</li><li><b>Any right answer counts,</b> but the rarer it is, the more points you get: an answer everyone thinks of scores 10, one almost nobody finds scores 150.</li><li><b>Climb from the pitch to the summit.</b> Every point is 10 metres.</li></ol><p class="note">Wrong guesses cost nothing, and spelling is forgiving. New questions every midnight (UK and Irish time).</p><button id="wk">Kick off</button><button class="g" id="wr">Full rules</button>');
  $("mc").className="g";$("mc").textContent="Not now";$("wk").onclick=function(){home();setTimeout(function(){$("play").click()},160)};$("wr").onclick=function(){$("how").click()}}
 document.querySelectorAll("img.gfh").forEach(function(i){i.src=GAF.h});
+var GIMG=new Image();GIMG.src=GAF.h;
 (function(){var m=/[?&]c=BP(\d{4})-(\d{1,4})/.exec(location.search);if(!m)return;if(m[1]===DK){S.chal={dk:m[1],day:day,score:+m[2]};save()}try{history.replaceState(null,"",location.pathname+"?s=sh")}catch(e){}})();
 home();loadDay();
 if(!S.intro&&!(S.stats&&S.stats.played)&&!S.cur&&!/[?&]join=|#lt=/.test(location.href))setTimeout(welcome,650);
