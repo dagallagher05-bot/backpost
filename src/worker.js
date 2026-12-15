@@ -227,7 +227,7 @@ async function health(env) {
 // The score is worked out from the tiers, and nothing about the answers is in it.
 const TIER_PTS = [0, 10, 25, 45, 70, 100, 150], TIER_SQ = ["⬛", "⬜", "🟩", "🟦", "🟧", "🟨", "🟪"];
 const AREAS = ["The Pitch", "The Pool", "The Track", "The Courts", "The Course", "The Rink", "The Arena", "The Stadium", "The Summit"];
-const AREA_AT = [0, 50, 100, 150, 200, 250, 300, 400, 500];
+const AREA_AT = [0, 50, 100, 150, 200, 250, 300, 400, 600];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 export function shareInfo(code) {
   const m = /^(\d{2})(\d{2})-([0-6]{7})$/.exec(code || "");

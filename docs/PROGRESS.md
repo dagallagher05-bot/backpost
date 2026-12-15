@@ -69,7 +69,7 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Score is worked out from the tiers, bad links give a 404 and echo nothing back. Tests: 6 more API checks, 2 more browser checks (all passing).
 
 ## Decluttering (15 Dec, 00:45)
-- "Yesterday's answers" tried and removed at Daire's request (nothing kept).
+- "Yesterday's answers" tried and removed at the owner's request (nothing kept).
 - Home now: Kick off, then two buttons (Leagues, Stats). "Got a friend's challenge code?" removed (share links set the challenge automatically). How to play stays as the small link at the bottom and in the welcome card.
 - Stats and Scout merged into one Stats screen: played/best/streak/7-day average and last 7 days, then the Gaffer's scout report, then the answer sharing switch.
 - Tests: game browser 51/51, leagues 13/13.
@@ -109,5 +109,5 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Schedule shifted by one day: 16 Dec 2026 to 28 Jan 2027 (same order). Day numbering and the trophy rotation start on 16 Dec (The Jug).
 - Share and Challenge merged into one "Share and challenge a friend" button (the link already sets the challenge).
 - How to play (in game and /how-to-play) explains the daily trophy and cabinet, and the sharing text no longer mentions codes or coloured squares.
-- Flagged questions: reviewed by Daire, no changes.
+- Flagged questions: reviewed by the owner, no changes.
 - Tests: API 68, game 55 (with accessibility), leagues 13, days 56. All passing.
