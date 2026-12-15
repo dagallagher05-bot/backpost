@@ -70,16 +70,14 @@ ok(/https:\/\/backpost\.io\/r\/\d{4}-[0-6]{7}/.test(shared), "share text has a b
   await f.goto(BASE + "/r/" + code); await f.waitForTimeout(1500);
   const ch = await f.evaluate(() => S.chal && S.chal.score);
   ok(ch === expect, `opening the link sets the sharer's ${expect} as today's challenge (${ch})`); await f.context().close(); }
-// without a share sheet (computers, previews) a list of apps appears instead
+// one Share button; without a share sheet (computers, some in-app browsers) it copies the message and link
+ok((await p.$$("#shp")).length === 0 && (await p.textContent("#shb")).trim() === "Share", "one Share button on the results");
 await p.evaluate(() => { window.__ns = navigator.share; navigator.share = undefined; });
-await p.click("#shb"); await p.waitForSelector(".apps");
-{ const hrefs = await p.$$eval(".apps a", (a) => a.map((x) => x.href)); ok(hrefs.length === 5 && hrefs[0].startsWith("https://wa.me/") && hrefs[0].includes("backpost.io%2Fr%2F"), "no share sheet: WhatsApp, Messages, X, Facebook and Email options with the link"); }
+await p.click("#shb"); await p.waitForSelector("#cpm");
+{ const t = await p.textContent("#mod"); ok(/backpost\.io\/r\//.test(t) && /(Copied|Press and hold)/.test(t), "no share sheet: message and link copied or shown to copy"); }
 await p.screenshot({ path: SHOTS + "share-menu.png" });
-await p.evaluate(() => { navigator.share = window.__ns; }); await p.click("#mc"); await p.waitForTimeout(300);
-await p.click("#play"); await p.waitForSelector("#res:not(.hide)");
-await p.click("#shp"); await p.waitForSelector("#shi");
-ok(await p.evaluate(() => document.getElementById("shi").src.startsWith("data:image/png")), "score picture made");
-await p.click("#sh5"); await p.waitForTimeout(300);
+await p.evaluate(() => { navigator.share = window.__ns; }); await p.click("#mc"); await p.waitForSelector("#res:not(.hide)");
+ok(true, "Back returns to the results");
 // reload keeps everything; home says see today's result
 await p.reload(); await p.waitForTimeout(900);
 const after = await p.evaluate(() => ({ btn: document.getElementById("play").textContent, streak: S.stats.streak, done: S.done && S.done.day === day }));
