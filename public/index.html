@@ -1026,7 +1026,9 @@ function metres(){var r=(S.cur&&S.cur.res)||(S.done&&S.done.day===day?S.done.res
 function envOf(m){return Math.min(8,Math.floor(scn(m)/1000))}
 function setProg(m){$("pf").style.height=Math.min(100,scn(m)/90)+"%"}
 function show(ids){["home","ask","rev","res","top","mod"].forEach(function(i){var e=$(i),want=ids.indexOf(i)>=0;if(want){clearTimeout(e._h);e.classList.remove("hide","out")}else if(!e.classList.contains("hide")&&!e.classList.contains("out")){e.classList.add("out");e._h=setTimeout(function(){e.classList.add("hide");e.classList.remove("out")},140)}})}
-function emo(c,e){var x=c.getContext("2d");x.clearRect(0,0,16,16);x.font="13px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(e,8,9)}
+// The home ball is drawn pixel by pixel (blue and white) so it looks the same on every phone
+var BALL="................|....oooooooo....|...oowbbbbwoo...|..owwwwbbwwwwo..|.oowwwwwwwwwboo.|.obbwwwwwwwwbbo.|.obbwwbbbwwwbbo.|.obwwwbbbwwwbbo.|.owwwwbbbwwwwso.|.owwwwbbbwwwsso.|.owwwwwwwwwssso.|.oobbwwwwwdddoo.|..obbbwwwddddo..|...oobwwsddoo...|....oooooooo....|................",BALLC={o:"#102040",w:"#ffffff",s:"#c8daec",b:"#286ed2",d:"#184696"};
+function emo(c,e){var x=c.getContext("2d");x.clearRect(0,0,16,16);if(e==="⚽"){BALL.split("|").forEach(function(r,y){for(var i=0;i<16;i++){var k=r[i];if(BALLC[k]){x.fillStyle=BALLC[k];x.fillRect(i,y,1,1)}}});return}x.font="13px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText(e,8,9)}
 function sportOf(q){return q.s?[0,q.s[0],q.s[1]]:[0,"⚽","FOOTBALL"]}
 var scShown=0;function setSc(v,inst){var from=scShown,t1=performance.now();if(inst||RM||from===v){scShown=v;$("sc").textContent=v;return}(function st(n){var u=Math.min(1,(n-t1)/700);scShown=Math.round(from+(v-from)*u);$("sc").textContent=scShown;if(u<1)requestAnimationFrame(st)})(t1)}
 function qnSet(i){var h="";for(var j=0;j<7;j++)h+='<i class="'+(j<i?"d":j===i?"c":"")+'"></i>';$("qn").innerHTML=h;$("qn").setAttribute("aria-label","Question "+Math.min(7,i+1)+" of 7")}
