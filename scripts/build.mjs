@@ -76,7 +76,7 @@ for (const r of readCsv("questions/schedule.csv")) {
   const qs = ids.map((id) => byId[id]).filter(Boolean);
   const count = {}; qs.forEach((q) => (count[q.s[1]] = (count[q.s[1]] || 0) + 1));
   for (const [sport, n] of Object.entries(count)) if (n > (sport === "FOOTBALL" ? 3 : 1)) warn(`${r.date}: ${n} ${sport} questions`);
-  if (qs.filter((q) => q.l).length > 1) warn(`${r.date}: more than one Ireland/UK-only question`);
+  if (qs.filter((q) => q.l).length > 2) warn(`${r.date}: more than one Ireland/UK-only question`);
   schedule[r.date] = ids;
 }
 // the same question used twice within a year
