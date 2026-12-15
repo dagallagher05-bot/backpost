@@ -1232,7 +1232,7 @@ $("play").onclick=async function(){if(falling)return;tone(440,.08,"square",.04);
  falling=true;explore=false;ff=false;show([]);$("envn").classList.remove("hide");var to=metres();tone(660,.5,"triangle",.05);await move(to,RM?0:Math.max(1.2,(cam-to)/TOP*4.2));falling=false;ask()};
 addEventListener("pointerdown",function(){if(falling)ff=true});
 $("how").onclick=function(){
- var tiers=[[10,"The obvious one"],[25,"Fairly common"],[45,"You know your stuff"],[70,"A deep cut"],[100,"Hardly anyone"],[150,"Almost nobody. Not every question has one"]].map(function(z){return'<div class="ht"><i style="background:'+TN[z[0]][1]+'"></i><b style="color:'+TN[z[0]][1]+'">'+TN[z[0]][0]+'</b><span>'+z[0]+' pts</span><small>'+z[1]+'</small></div>'}).join("");
+ var tiers=[[10,"The obvious one"],[25,"Fairly common"],[45,"You know your stuff"],[70,"Off the beaten track"],[100,"Hardly anyone"],[150,"Almost nobody. Not every question has one"]].map(function(z){return'<div class="ht"><i style="background:'+TN[z[0]][1]+'"></i><b style="color:'+TN[z[0]][1]+'">'+TN[z[0]][0]+'</b><span>'+z[0]+' pts</span><small>'+z[1]+'</small></div>'}).join("");
  var areas=ENV.map(function(n,k){var pts=TH[k];return'<div class="ha"><b>'+n+'</b><span>'+(k?"from "+pts+" pts":"start")+'</span></div>'}).join("");
  modal('<div class="htp"><b class="h1">How to play</b>'+
  '<h3>The idea</h3><p>BACK POST is a daily trivia game built only for sport: football, GAA, rugby, tennis, golf, F1, cricket, the NBA, the Olympics and more.</p><p>Every question has lots of right answers. Anyone can name the obvious one. <b>The less obvious your right answer, the more points you get.</b></p>'+
