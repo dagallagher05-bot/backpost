@@ -104,3 +104,10 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - 11:05: seven trophies, one per day, same for everyone, cycling weekly from launch day: Claret Jug, Sam Maguire Cup, Stanley Cup, Wimbledon Trophy, FA Cup, Liam MacCarthy Cup, the Ashes. Cabinet shows all seven. Tests: game 51, leagues 13, API 68.
 - 11:10: trophy placement now worked out from the actual gap on each screen (phones, tablets, laptops, desktops); trophy name moved to a small line under the title so it can never run into it. Game browser tests 51/51.
 - 11:15: trophies renamed to BACK POST's own names (The Jug, The Chalice, The Barrel, The Gilded Cup, The Old Pot, The Hurler's Bowl, The Urn) to avoid using other organisations' trade marks; name now shown small on the front of the podium. Game browser tests 51/51.
+
+## 15 Dec, 11:30: launch moved to 16 Dec
+- Schedule shifted by one day: 16 Dec 2026 to 28 Jan 2027 (same order). Day numbering and the trophy rotation start on 16 Dec (The Jug).
+- Share and Challenge merged into one "Share and challenge a friend" button (the link already sets the challenge).
+- How to play (in game and /how-to-play) explains the daily trophy and cabinet, and the sharing text no longer mentions codes or coloured squares.
+- Flagged questions: reviewed by Daire, no changes.
+- Tests: API 68, game 55 (with accessibility), leagues 13, days 56. All passing.
