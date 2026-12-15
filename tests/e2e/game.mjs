@@ -62,7 +62,7 @@ await p.screenshot({ path: SHOTS + "results.png", fullPage: false });
 // sharing
 await p.click("#shb"); await p.waitForTimeout(300);
 const shared = await p.evaluate(() => window.__shared.map((x) => (x.text || "") + "\n" + (x.url || "")).join("\n"));
-ok(new RegExp("I scored " + expect + " on today.s BACK POST").test(shared) && /beat me/.test(shared), "share message has the score and a challenge");
+ok(new RegExp("I scored " + expect + " on today.s BACK POST").test(shared) && /beat me/.test(shared), "share message has the score and a challenge"); ok(!/🟩|🟦|⬜/.test(shared), "share message has no coloured squares");
 const names = ids.flatMap((id) => Object.values(by[id].a).join(";").split(";").map((x) => x.split("|")[0])).filter((n) => n.length > 3);
 ok(!names.some((n) => shared.includes(n)), "share text gives no answers away");
 ok(/https:\/\/backpost\.io\/r\/\d{4}-[0-6]{7}/.test(shared), "share text has a backpost.io/r/ link with a preview");

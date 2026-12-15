@@ -99,7 +99,7 @@ ok(bd2.j.rows.length === 2 && !bd2.j.rows.some((r) => r.name === "Bob"), "left m
 // ---- share links ----
 { const r = await fetch(BASE + "/r/1215-1234560", { redirect: "manual" }); const t = await r.text();
   ok(r.status === 200 && t.includes("og-icon.png") && t.includes('content="summary"'), "share link preview is the Gaffer's face as a square icon");
-  ok(t.includes("I scored 400 on BACK POST (15 Dec)") && t.includes("⬜🟩🟦🟧🟨🟪⬛ Can you beat it?"), "score worked out from the tiers, squares in the description");
+  ok(t.includes("I scored 400 on BACK POST (15 Dec)") && t.includes("Can you beat it?") && !t.includes("🟩"), "score worked out from the tiers, no coloured squares");
   ok(t.includes("c=BP1215-400"), "share link passes the score on as a challenge");
   const bad = await fetch(BASE + "/r/%3Cscript%3Ealert(1)%3C%2Fscript%3E"); const bt = await bad.text();
   ok(bad.status === 404 && !bt.includes("<script>alert"), "bad share link: 404 and nothing echoed back");

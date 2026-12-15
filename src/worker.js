@@ -240,7 +240,7 @@ function shareLink(url) {
   const i = shareInfo(url.pathname.slice(3).replace(/\/$/, ""));
   const go = i ? `/?s=sh&c=BP${i.dk}-${i.score}` : "/?s=sh";
   const title = i ? `I scored ${i.score} on BACK POST (${i.date})` : "BACK POST: daily sports trivia";
-  const desc = i ? `${i.squares} Can you beat it? Seven sports questions a day: the rarer your answer, the higher you climb.` : "Seven sports questions a day. The rarer your right answer, the higher you climb.";
+  const desc = i ? `Can you beat it? Seven sports questions a day: the rarer your answer, the higher you climb.` : "Seven sports questions a day. The rarer your right answer, the higher you climb.";
   const e = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="robots" content="noindex">

@@ -280,6 +280,8 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 .gv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;text-align:left}.gv img{flex:none;width:76px;height:76px}.gv p{margin:0;font-size:16px;line-height:1.35}.gv small{display:block;font:700 10px var(--disp);letter-spacing:1px;color:var(--gold);margin-bottom:3px}
 .ghd{display:flex;align-items:center;gap:10px}.ghd img{width:56px;height:56px;flex:none}
 .qc{margin:-8px 0 12px;font-size:15px;opacity:.7;letter-spacing:.3px}
+#home{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#home .hsp{flex:1 1 auto;min-height:110px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+@media (max-height:500px){#home .hsp{display:none}}
 </style>
 </head>
 <body>
@@ -291,6 +293,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 <div id="home" class="ov" style="top:12vh">
  <canvas class="lg" id="logo" width="16" height="16" data-e="⚽"></canvas>
  <h1 class="wm">BACK POST<u></u></h1>
+ <div class="hsp" id="hsp"></div>
  <div class="gaf" id="hgaf"><img class="gfh" alt="The Gaffer" width="72" height="72"><p class="pnl bub">Seven prompts a day, same for everyone. Rare answers take you higher. Obvious ones barely count.</p></div>
  <p id="hd" class="pnl" style="margin:0 0 14px;font-size:16px;padding:6px 12px"></p>
  <div style="max-width:320px;width:100%">
@@ -748,6 +751,7 @@ function buildHeroes(){
 
 var HEROES=null,hCur=-1,hPrev=-1,hSwap=0,hX=-1;
 function drawHero(t){
+ if(!$("home").classList.contains("hide"))return;
  if(!HEROES){try{HEROES=buildHeroes()}catch(e){HEROES=[];return}}
  var ei=envOf(cam);if(ei!==hCur){hPrev=hCur;hCur=ei;hSwap=t}
  var k=Math.min(1,(t-hSwap)/.5),ez=1-Math.pow(1-k,3),gy=H-5,tx=(explore&&W<220)?X(.8)-18:X(.5)-18;
@@ -952,6 +956,41 @@ function eRink(t){
  guy(cx+Math.round(Math.sin(t*.6)*rw*.2),Y(5500)+6,"#1c1c24","#e8b890",((t*5)|0)%2);R("#f4f4f4",cx+Math.round(Math.sin(t*.6)*rw*.2),Y(5500)+1,2,1);
  confetti(t,5000,6000,6,10);
 }
+
+// The summit trophy: one of five famous (pre-1929, out-of-copyright) designs, picked at random each visit
+var TROPHIES=["The Claret Jug","The Sam Maguire Cup","The Stanley Cup","The Wimbledon Trophy","The FA Cup"],TROPHY=Math.floor(Math.random()*TROPHIES.length);
+function drawTrophy(cx,tb){
+ var SV=["#ffffff","#e3e9f0","#b9c3cf","#7d8896","#4f5966"],GD=["#fff7c9","#ffe27a","#ffd23f","#d99a10","#a66f05"];
+ // one row of metal, lit from the left
+ function row(p,x,y,w){if(w<=0)return;R(p[2],x,y,w,1);R(p[1],x+1,y,Math.max(1,Math.round(w*.22)),1);if(w>3)R(p[0],x+1,y,1,1);R(p[3],x+w-Math.max(1,Math.round(w*.22)),y,Math.max(1,Math.round(w*.22)),1)}
+ function band(p,y,w,h){for(var i=0;i<h;i++)row(p,cx-(w>>1),y+i,w)}
+ var i,w,y;
+ if(TROPHY===0){ // Claret Jug: silver jug, spout right, handle left
+  band(SV,tb-2,10,2);band(SV,tb-4,6,2);
+  for(i=0;i<14;i++){w=Math.round(8+Math.sin(i/13*3.1)*8);row(SV,cx-(w>>1),tb-5-i,w)}
+  band(SV,tb-23,6,4);row(SV,cx-4,tb-24,9);R(SV[2],cx+5,tb-25,2,1);R(SV[1],cx+5,tb-26,1,1);
+  for(i=0;i<12;i++){var hx=cx-7-Math.round(Math.sin(i/11*3.1)*3);R(i<2||i>9?SV[2]:SV[3],hx,tb-21+i,1,1)}R(SV[2],cx-6,tb-22,3,1);R(SV[2],cx-6,tb-9,3,1);
+ }else if(TROPHY===1){ // Sam Maguire: silver chalice with a band of gold
+  band(SV,tb-2,12,2);band(SV,tb-4,6,2);band(SV,tb-6,8,2);band(SV,tb-9,4,3);
+  for(i=0;i<11;i++){w=Math.round(12+i*.8);row(SV,cx-(w>>1),tb-10-i,w)}
+  row(SV,cx-11,tb-21,22);for(i=-8;i<=8;i+=3)R(GD[2],cx+i,tb-16,2,2);R(GD[3],cx-7,tb-14,14,1);
+  R(SV[2],cx-12,tb-19,2,1);R(SV[2],cx-13,tb-18,1,3);R(SV[2],cx-12,tb-15,2,1);R(SV[3],cx+10,tb-19,2,1);R(SV[3],cx+12,tb-18,1,3);R(SV[3],cx+10,tb-15,2,1);
+ }else if(TROPHY===2){ // Stanley Cup: stacked silver barrel with the bowl on top
+  for(i=0;i<4;i++){band(SV,tb-4-i*4,20-i*2,3);R(SV[4],cx-10+i,tb-1-i*4,20-i*2,1)}
+  band(SV,tb-19,8,3);band(SV,tb-21,12,2);
+  for(i=0;i<5;i++){w=8+i;row(SV,cx-(w>>1),tb-22-i,w)}row(SV,cx-7,tb-27,14);
+ }else if(TROPHY===3){ // Wimbledon gentlemen's trophy: gilt cup with lid and pineapple
+  band(GD,tb-2,12,2);band(GD,tb-6,4,4);band(GD,tb-7,8,1);
+  for(i=0;i<10;i++){w=Math.round(10+i*.6);row(GD,cx-(w>>1),tb-8-i,w)}row(GD,cx-8,tb-18,16);
+  for(i=0;i<4;i++){w=12-i*3;row(GD,cx-(w>>1),tb-19-i,w)}
+  R(GD[3],cx-1,tb-26,3,4);R(GD[1],cx-1,tb-26,1,2);R("#4ccf7a",cx-1,tb-28,3,2);
+  R(GD[2],cx-10,tb-17,2,1);R(GD[2],cx-11,tb-16,1,4);R(GD[2],cx-10,tb-12,2,1);R(GD[3],cx+8,tb-17,2,1);R(GD[3],cx+10,tb-16,1,4);R(GD[3],cx+8,tb-12,2,1);
+ }else{ // FA Cup: tall silver cup with big handles and a lid
+  band(SV,tb-2,10,2);band(SV,tb-5,8,3);band(SV,tb-8,4,3);
+  for(i=0;i<12;i++){w=Math.round(10+i*.4);row(SV,cx-(w>>1),tb-9-i,w)}row(SV,cx-8,tb-21,16);band(SV,tb-23,10,2);band(SV,tb-26,4,3);R(SV[0],cx,tb-27,1,1);
+  for(i=0;i<10;i++){var ex=Math.round(Math.sin(i/9*3.1)*4);R(SV[2],cx-8-ex,tb-20+i,1,1);R(SV[3],cx+7+ex,tb-20+i,1,1)}
+ }
+}
 function eSummit(t){
  var a=Y(7000),b=Y(6000),i,k,m,x,y;
  if(a>0)R("#02030c",0,0,W,a+1);
@@ -981,10 +1020,8 @@ function eSummit(t){
  R("#8a6a1f",cxp-26,pd-4,52,14);R("#c9a24b",cxp-26,pd-4,52,2);R("#e6c25f",cxp-10,pd-14,20,12);R("#c9a24b",cxp-10,pd-14,20,2);R("#c9a24b",cxp-26,pd-7,16,5);R("#c9a24b",cxp+10,pd-7,16,5);
  txt("1",cxp-1,pd-11,"#8a6a1f");txt("2",cxp-20,pd-3,"#8a6a1f");txt("3",cxp+19,pd-3,"#8a6a1f");
  var tb=pd-14;R("#2a1c0c",cxp-9,tb-6,18,6);R("#4a3418",cxp-9,tb-6,18,1);R("#ffd23f",cxp-4,tb-4,8,2);
- R("#d99a10",cxp-2,tb-12,4,6);R("#ffd23f",cxp-2,tb-12,2,6);R("#ffd23f",cxp-4,tb-13,8,2);R("#fff2a8",cxp-4,tb-13,3,1);
- for(var rr2=0;rr2<16;rr2++){var hy=tb-14-rr2,hw2=Math.round(3+Math.pow(rr2/15,1.6)*6);R("#ffd23f",cxp-hw2,hy,hw2*2,1);R("#d99a10",cxp+hw2-3,hy,3,1);R("#fff2a8",cxp-hw2+1,hy,2,1)}
- R("#fff7c9",cxp-10,tb-30,20,1);R("#b37f0c",cxp-9,tb-29,18,1);
- for(var hh=0;hh<9;hh++){var hx=hh<2||hh>6?3:4;R("#ffd23f",cxp-9-hx,tb-27+hh,2,1);R("#d99a10",cxp+7+hx,tb-27+hh,2,1)}R("#ffd23f",cxp-12,tb-27,3,1);R("#ffd23f",cxp-12,tb-19,3,1);R("#d99a10",cxp+9,tb-27,3,1);R("#d99a10",cxp+9,tb-19,3,1);
+ drawTrophy(cxp,tb);
+ var tn=TROPHIES[TROPHY].toUpperCase();g.save();g.font="8px Silkscreen,monospace";g.textAlign="center";g.textBaseline="alphabetic";g.fillStyle="#1a1206";g.fillText(tn,cxp+1,tb-36);g.fillStyle="#ffe27a";g.fillText(tn,cxp,tb-37);g.restore();
  for(i=0;i<5;i++){var sp=Math.sin(t*2.2+i*1.7);if(sp>.6){var sx3=cxp+Math.round(Math.cos(i*2.4)*16),sy3=tb-22+Math.round(Math.sin(i*1.9)*12);R("#fff",sx3,sy3-1,1,3);R("#fff",sx3-1,sy3,3,1)}}
  for(i=0;i<3;i++){var tx=X(.18+i*.32),ty=Y(6500+i*120,.9);R("#c9a24b",tx,ty+3,6,3);R("#ffd23f",tx+1,ty-3,4,5);R("#fff2a8",tx+1,ty-3,1,3);R("#ffd23f",tx+2,ty+2,2,2);if(Math.sin(t*2.5+i*2)>.7){R("#fff",tx+7,ty-3,1,3);R("#fff",tx+6,ty-2,3,1)}}
  confetti(t,6000,7000,30,40);
@@ -1037,7 +1074,7 @@ function move(to,dur){return new Promise(function(done){var from=cam,e=0,last=pe
  (function st(now){e+=(now-last)/1000*(ff?8:1);last=now;var u=Math.min(1,e/dur),s=u*u*u*(u*(u*6-15)+10);cam=from+(to-from)*s;
   $("ds").textContent=Math.round(cam).toLocaleString("en-GB")+" m";setProg(cam);if(u<1)requestAnimationFrame(st);else done()})(last)})}
 var TOP=TH[9]*10,falling=false;
-function home(){cam=camT=TOP;explore=true;falling=false;$("envn").classList.add("hide");setProg(cam);show(["home"]);$("hd").textContent=DATE.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
+function home(){cam=camT=TOP-150;explore=true;falling=false;$("envn").classList.add("hide");setProg(cam);show(["home"]);$("hd").textContent=DATE.toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long"});
  var s=S.stats;$("stk").textContent=s.streak?"Streak: "+s.streak+(s.streak>1?" days":" day"):"";
  $("play").textContent=S.done&&S.done.day===day?"See today’s result":S.cur&&S.cur.res.length?"Resume":"Kick off"}
 function ask(){var i=S.cur.res.length;if(i>=7)return finish();busy=false;ff=false;explore=false;$("envn").classList.add("hide");tries=[];$("msg").textContent="";cam=metres();setProg(cam);show(["ask","top"]);
@@ -1090,7 +1127,7 @@ function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.redu
  var m=sc*10,env=ENV[envOf(Math.min(m,6999))],ok=r.filter(function(x){return x.p}),ob=ok.slice().sort(function(a,b){return b.p-a.p})[0],em=r.map(function(x){return x.p?TN[x.p][2]:"⬛"}).join(" ");
  var SL="https://backpost.io/r/"+DK+"-"+r.map(function(x){return Math.max(0,[0,10,25,45,70,100,150].indexOf(x.p))}).join("");
  // Share message (the link itself shows the Gaffer's face as the preview)
- var msg="I scored "+sc+" on today's BACK POST ("+DSH+")\n"+em+"\n"+(st.streak>1?st.streak+" day streak. ":"")+"Think you can beat me?";
+ var msg="I scored "+sc+" on today's BACK POST ("+DSH+")\n"+(st.streak>1?st.streak+" day streak. ":"")+"Think you can beat me?";
  var txt=msg+"\n"+SL;
  var qtxt=function(x,i){var q=(ord&&ord[x.id!=null?x.id:i])||{q:x.q||""};if(!q.q)return"";var t=q.q.replace(/^Name (a|an|one of the ten) /,"");return t.charAt(0).toUpperCase()+t.slice(1)},
  rows=r.map(function(x,i){return'<div class="row"><em>'+(i+1)+'</em><span class="ri">'+(x.p?IC[x.p]:"🟥")+'</span><span class="rt"><b class="an">'+(x.p?esc(x.n):"No answer")+'</b><small class="qq">'+esc(qtxt(x,i))+'</small></span><b class="bd" aria-label="'+(x.p?TN[x.p][0]+", "+x.p+" points":"missed")+'" style="color:'+(x.p?TN[x.p][1]:"#ff8a7a")+'">'+(x.p?"+"+x.p:"0")+"</b></div>"}).join("");

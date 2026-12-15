@@ -87,3 +87,10 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Share, Challenge and league invites now send a short message plus the link as a separate item, so WhatsApp/iMessage build a compact card with the Gaffer's face as the icon (`public/og-icon.png`, 600x600, yellow background). Share links (/r/...) and the main site use this icon; the large dressing-room image (`og-share.png`) and the old trophy image stay in the repo, unused, in case they're wanted again.
 - Message: "I scored 395 on today's BACK POST (15 Dec)", the coloured squares, streak, "Think you can beat me?", link.
 - Tests updated: API 68/68, game browser 47/47 (accessibility not run this time), leagues 13/13.
+
+## 15 Dec, 10:40: trophies, home layout, clearer questions, share tweaks
+- Summit trophy is now one of five famous trophies, picked at random each visit, with its name above it: the Claret Jug, the Sam Maguire Cup, the Stanley Cup, the Wimbledon Trophy, the FA Cup. All five designs date from before 1929 (out of copyright), which is why the FIFA World Cup trophy is not one of them.
+- Home: the summit climber is hidden until Kick off; the title stays at the top, the trophy is visible in the middle, and the Gaffer, date and buttons sit lower down. Checked on all 6 screen sizes.
+- 40 questions reworded to name the exact competition (e.g. "the Open Championship (golf's British Open)", "men's FIFA World Cup", "the Masters (golf, at Augusta)", "the US Open tennis singles title", "England's men's football team", "the Grand National at Aintree"). Answers unchanged.
+- Share message and link card no longer include the coloured squares. The Gaffer icon background is now pitch green instead of yellow.
+- Tests: answers 13,453, API 68, game browser 48, leagues 13. All passing.
