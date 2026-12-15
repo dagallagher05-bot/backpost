@@ -65,6 +65,11 @@ const shared = await p.evaluate(() => window.__shared.map((x) => x.text).join("\
 ok(/BACK POST/.test(shared) && new RegExp(String(expect) + "/1050").test(shared), "share text has the score");
 const names = ids.flatMap((id) => Object.values(by[id].a).join(";").split(";").map((x) => x.split("|")[0])).filter((n) => n.length > 3);
 ok(!names.some((n) => shared.includes(n)), "share text gives no answers away");
+ok(/https:\/\/backpost\.io\/r\/\d{4}-[0-6]{7}/.test(shared), "share text has a backpost.io/r/ link with a preview");
+{ const code = shared.match(/\/r\/(\d{4}-[0-6]{7})/)[1]; const f = await newPage(b, devices["Pixel 7"], errs);
+  await f.goto(BASE + "/r/" + code); await f.waitForTimeout(1500);
+  const ch = await f.evaluate(() => S.chal && S.chal.score);
+  ok(ch === expect, `opening the link sets the sharer's ${expect} as today's challenge (${ch})`); await f.context().close(); }
 await p.click("#shp"); await p.waitForSelector("#shi");
 ok(await p.evaluate(() => document.getElementById("shi").src.startsWith("data:image/png")), "score picture made");
 await p.click("#sh5"); await p.waitForTimeout(300);
