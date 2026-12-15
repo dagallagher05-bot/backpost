@@ -15,10 +15,10 @@ for (const [name, dev] of SIZES) {
   await p.goto(BASE + "/"); await p.waitForTimeout(900);
   const m = await p.evaluate(() => {
     const vis = (id) => { const r = document.getElementById(id).getBoundingClientRect(); return r.width > 0 && r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; };
-    return { over: document.documentElement.scrollWidth > innerWidth + 1, play: vis("play"), lg: vis("lgh"), sct: vis("sct") };
+    return { over: document.documentElement.scrollWidth > innerWidth + 1, play: vis("play"), lg: vis("lgh"), st: vis("st") };
   });
   ok(!m.over, `${name}: no sideways scrolling`);
-  ok(m.play && m.lg && m.sct, `${name}: Kick off, Leagues and Scout fit on screen ${JSON.stringify(m)}`);
+  ok(m.play && m.lg && m.st, `${name}: Kick off, Leagues and Stats fit on screen ${JSON.stringify(m)}`);
   await p.screenshot({ path: SHOTS + `home-${name}.png` });
   // question screen
   await p.click("#play"); await p.waitForSelector("#ask:not(.hide)", { timeout: 20000 }); await p.waitForTimeout(400);
@@ -77,6 +77,10 @@ await p.click("#sh5"); await p.waitForTimeout(300);
 await p.reload(); await p.waitForTimeout(900);
 const after = await p.evaluate(() => ({ btn: document.getElementById("play").textContent, streak: S.stats.streak, done: S.done && S.done.day === day }));
 ok(after.done && after.streak === 4 && /result/i.test(after.btn), "progress and streak survive a reload");
+await p.click("#st"); await p.waitForSelector("#shr");
+{ const t = await p.textContent("#mod"); ok(/Your Stats/.test(t) && /scout report/i.test(t) && /played/.test(t), "Stats shows stats and the Gaffer's scout report together"); }
+await p.click("#shr"); ok(await p.evaluate(() => S.noshare === true), "answer sharing switch works"); await p.click("#shr");
+await p.click("#mc"); await p.waitForTimeout(300);
 // a missed day resets the streak
 await p.evaluate(() => { S.stats.last = new Date(Date.parse(day) - 2 * 864e5).toISOString().slice(0, 10); S.stats.streak = 9; S.done = null; S.cur = null; save(); });
 await p.reload(); await p.waitForTimeout(800);

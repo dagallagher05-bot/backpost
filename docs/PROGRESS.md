@@ -67,3 +67,9 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Share and Challenge now send `https://backpost.io/r/MMDD-TTTTTTT` (date plus the tier of each answer; no answers). The Worker answers that link with a small page whose preview is a large Gaffer image (`public/og-share.png`, 1200x630, dressing-room background), a title like "I scored 400 on BACK POST (15 Dec). Can you beat it?" and the coloured squares, then forwards to the game.
 - Opening the link sets the sharer's score as today's challenge, so the results screen says whether you beat them.
 - Score is worked out from the tiers, bad links give a 404 and echo nothing back. Tests: 6 more API checks, 2 more browser checks (all passing).
+
+## Decluttering (15 Dec, 00:45)
+- "Yesterday's answers" tried and removed at Daire's request (nothing kept).
+- Home now: Kick off, then two buttons (Leagues, Stats). "Got a friend's challenge code?" removed (share links set the challenge automatically). How to play stays as the small link at the bottom and in the welcome card.
+- Stats and Scout merged into one Stats screen: played/best/streak/7-day average and last 7 days, then the Gaffer's scout report, then the answer sharing switch.
+- Tests: game browser 51/51, leagues 13/13.
