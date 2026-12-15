@@ -280,7 +280,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 .gv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;text-align:left}.gv img{flex:none;width:76px;height:76px}.gv p{margin:0;font-size:16px;line-height:1.35}.gv small{display:block;font:700 10px var(--disp);letter-spacing:1px;color:var(--gold);margin-bottom:3px}
 .ghd{display:flex;align-items:center;gap:10px}.ghd img{width:56px;height:56px;flex:none}
 .qc{margin:-8px 0 12px;font-size:15px;opacity:.7;letter-spacing:.3px}
-#home{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#home .hsp{flex:1 1 auto;min-height:110px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}#trn{font:700 11px var(--disp);letter-spacing:1.5px;color:#ffe27a;text-shadow:0 2px 0 #000}
+#home{bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}#home .hsp{flex:1 1 auto;min-height:110px;display:flex;align-items:flex-start;justify-content:center;padding-top:6px}#trn{position:fixed;z-index:2;left:0;right:0;text-align:center;font:700 9px var(--disp);letter-spacing:1px;line-height:12px;color:#fff2a8;text-shadow:0 1px 0 #3a2606;pointer-events:none}
 @media (max-height:500px){#home .hsp{display:none}}
 .sprev{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.06);border-radius:10px;padding:10px;margin:10px 0;text-align:left}.sprev img{flex:none;border-radius:8px;background:#2e8e42}.sprev p{margin:0;font-size:15px;line-height:1.35}
 .apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.app{display:block;text-align:center;padding:12px 8px;border-radius:10px;background:var(--ac);color:#fff;text-decoration:none;font:700 12px var(--disp);letter-spacing:1px}.app:last-child{grid-column:1/-1}
@@ -297,7 +297,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 <div id="home" class="ov" style="top:12vh">
  <canvas class="lg" id="logo" width="16" height="16" data-e="⚽"></canvas>
  <h1 class="wm">BACK POST<u></u></h1>
- <div class="hsp" id="hsp"><span id="trn"></span></div>
+ <div class="hsp" id="hsp"></div>
  <div class="gaf" id="hgaf"><img class="gfh" alt="The Gaffer" width="72" height="72"><p class="pnl bub">Seven prompts a day, same for everyone. Rare answers take you higher. Obvious ones barely count.</p></div>
  <p id="hd" class="pnl" style="margin:0 0 14px;font-size:16px;padding:6px 12px"></p>
  <div style="max-width:320px;width:100%">
@@ -308,6 +308,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
  </div>
 </div>
 
+<div id="trn" aria-hidden="true"></div>
 <div id="ask" class="ov hide" style="top:11vh">
  <div class="box">
   <div class="tag"><canvas id="ti" width="16" height="16"></canvas><span id="tg"></span></div>
@@ -961,9 +962,10 @@ function eRink(t){
  confetti(t,5000,6000,6,10);
 }
 
-// The summit trophy: one of seven famous (pre-1929, out-of-copyright) designs. Same for everyone; a new one each day, cycling weekly
+// The summit trophy: one of seven pixel trophies in classic shapes. Same for everyone; a new one each day, cycling weekly
 var TROPHY_Y=null;
-var TROPHIES=["The Claret Jug","The Sam Maguire Cup","The Stanley Cup","The Wimbledon Trophy","The FA Cup","The Liam MacCarthy Cup","The Ashes"],TROPHY=0;
+// BACK POST's own trophy names (inspired by famous trophies, but not using anyone's trade mark)
+var TROPHIES=["The Jug","The Chalice","The Barrel","The Gilded Cup","The Old Pot","The Hurler's Bowl","The Urn"],TROPHY=0;
 function trophyOf(){return ((DN-1)%7+7)%7}
 // a small picture of trophy i, for the trophy cabinet
 function trophyIcon(i){var c=document.createElement("canvas");c.width=30;c.height=31;c.className="tic";var keep=g,kt=TROPHY;g=c.getContext("2d");TROPHY=i;try{drawTrophy(15,30)}catch(e){}g=keep;TROPHY=kt;return c}
@@ -973,36 +975,36 @@ function drawTrophy(cx,tb){
  function row(p,x,y,w){if(w<=0)return;R(p[2],x,y,w,1);R(p[1],x+1,y,Math.max(1,Math.round(w*.22)),1);if(w>3)R(p[0],x+1,y,1,1);R(p[3],x+w-Math.max(1,Math.round(w*.22)),y,Math.max(1,Math.round(w*.22)),1)}
  function band(p,y,w,h){for(var i=0;i<h;i++)row(p,cx-(w>>1),y+i,w)}
  var i,w,y;
- if(TROPHY===0){ // Claret Jug: silver jug, spout right, handle left
+ if(TROPHY===0){ // The Jug: silver jug, spout right, handle left
   band(SV,tb-2,10,2);band(SV,tb-4,6,2);
   for(i=0;i<14;i++){w=Math.round(8+Math.sin(i/13*3.1)*8);row(SV,cx-(w>>1),tb-5-i,w)}
   band(SV,tb-23,6,4);row(SV,cx-4,tb-24,9);R(SV[2],cx+5,tb-25,2,1);R(SV[1],cx+5,tb-26,1,1);
   for(i=0;i<12;i++){var hx=cx-7-Math.round(Math.sin(i/11*3.1)*3);R(i<2||i>9?SV[2]:SV[3],hx,tb-21+i,1,1)}R(SV[2],cx-6,tb-22,3,1);R(SV[2],cx-6,tb-9,3,1);
- }else if(TROPHY===1){ // Sam Maguire: silver chalice with a band of gold
+ }else if(TROPHY===1){ // The Chalice: silver chalice with a band of gold
   band(SV,tb-2,12,2);band(SV,tb-4,6,2);band(SV,tb-6,8,2);band(SV,tb-9,4,3);
   for(i=0;i<11;i++){w=Math.round(12+i*.8);row(SV,cx-(w>>1),tb-10-i,w)}
   row(SV,cx-11,tb-21,22);for(i=-8;i<=8;i+=3)R(GD[2],cx+i,tb-16,2,2);R(GD[3],cx-7,tb-14,14,1);
   R(SV[2],cx-12,tb-19,2,1);R(SV[2],cx-13,tb-18,1,3);R(SV[2],cx-12,tb-15,2,1);R(SV[3],cx+10,tb-19,2,1);R(SV[3],cx+12,tb-18,1,3);R(SV[3],cx+10,tb-15,2,1);
- }else if(TROPHY===2){ // Stanley Cup: stacked silver barrel with the bowl on top
+ }else if(TROPHY===2){ // The Barrel: stacked silver barrel with a bowl on top
   for(i=0;i<4;i++){band(SV,tb-4-i*4,20-i*2,3);R(SV[4],cx-10+i,tb-1-i*4,20-i*2,1)}
   band(SV,tb-19,8,3);band(SV,tb-21,12,2);
   for(i=0;i<5;i++){w=8+i;row(SV,cx-(w>>1),tb-22-i,w)}row(SV,cx-7,tb-27,14);
- }else if(TROPHY===3){ // Wimbledon gentlemen's trophy: gilt cup with lid and pineapple
+ }else if(TROPHY===3){ // The Gilded Cup: gilt cup with lid and finial
   band(GD,tb-2,12,2);band(GD,tb-6,4,4);band(GD,tb-7,8,1);
   for(i=0;i<10;i++){w=Math.round(10+i*.6);row(GD,cx-(w>>1),tb-8-i,w)}row(GD,cx-8,tb-18,16);
   for(i=0;i<4;i++){w=12-i*3;row(GD,cx-(w>>1),tb-19-i,w)}
   R(GD[3],cx-1,tb-26,3,4);R(GD[1],cx-1,tb-26,1,2);R("#4ccf7a",cx-1,tb-28,3,2);
   R(GD[2],cx-10,tb-17,2,1);R(GD[2],cx-11,tb-16,1,4);R(GD[2],cx-10,tb-12,2,1);R(GD[3],cx+8,tb-17,2,1);R(GD[3],cx+10,tb-16,1,4);R(GD[3],cx+8,tb-12,2,1);
- }else if(TROPHY===5){ // Liam MacCarthy Cup: broad silver bowl, short stem, handles both sides
+ }else if(TROPHY===5){ // The Hurler's Bowl: broad silver bowl, short stem, handles both sides
   band(SV,tb-2,14,2);band(SV,tb-4,6,2);band(SV,tb-6,10,2);
   for(i=0;i<12;i++){w=Math.round(14+Math.sin(i/11*1.6)*6);row(SV,cx-(w>>1),tb-7-i,w)}row(SV,cx-11,tb-19,22);row(SV,cx-10,tb-20,20);
   for(i=0;i<2;i++){var hy=tb-17+i*6;R(SV[2],cx-13,hy,2,1);R(SV[2],cx-14,hy+1,1,3);R(SV[2],cx-13,hy+4,2,1);R(SV[3],cx+11,hy,2,1);R(SV[3],cx+13,hy+1,1,3);R(SV[3],cx+11,hy+4,2,1)}
- }else if(TROPHY===6){ // The Ashes: the little terracotta urn
+ }else if(TROPHY===6){ // The Urn: little terracotta urn
   var TC=["#f6c9a6","#e09a6c","#b8693d","#874624","#5a2c14"];
   band(TC,tb-2,10,2);band(TC,tb-4,6,2);
   for(i=0;i<13;i++){w=Math.round(6+Math.sin(i/12*3.1)*8);row(TC,cx-(w>>1),tb-5-i,w)}
   band(TC,tb-19,6,2);row(TC,cx-4,tb-20,8);band(TC,tb-23,4,3);R(TC[0],cx,tb-24,1,1);
- }else{ // FA Cup: tall silver cup with big handles and a lid
+ }else{ // The Old Pot: tall silver cup with big handles and a lid
   band(SV,tb-2,10,2);band(SV,tb-5,8,3);band(SV,tb-8,4,3);
   for(i=0;i<12;i++){w=Math.round(10+i*.4);row(SV,cx-(w>>1),tb-9-i,w)}row(SV,cx-8,tb-21,16);band(SV,tb-23,10,2);band(SV,tb-26,4,3);R(SV[0],cx,tb-27,1,1);
   for(i=0;i<10;i++){var ex=Math.round(Math.sin(i/9*3.1)*4);R(SV[2],cx-8-ex,tb-20+i,1,1);R(SV[3],cx+7+ex,tb-20+i,1,1)}
@@ -1057,7 +1059,8 @@ var SLOTS=[[ePitch,1000],[ePool,-1000],[eTrack,0],[eCourts,0],[eCourse,0],[eRink
 function shifted(f,off,t){var c=_cs;_cs=c+off;f(t);_cs=c}
 function draw(t){
  // On the home screen, nudge the camera so the trophy sits in the gap between the title and the Gaffer, whatever the screen size
- if(TROPHY_Y!=null&&!falling&&!$("home").classList.contains("hide")){var hs=$("hsp").getBoundingClientRect();if(hs.height>40){var lb=$("trn").getBoundingClientRect().bottom,want=((lb+hs.bottom)/2)/PX+2,d=want-TROPHY_Y;if(Math.abs(d)>.6){cam=camT=Math.max(TOP-900,Math.min(TOP,cam+d/((H-2)/520)*.9))}}}
+ var tnl=$("trn"),onHome=TROPHY_Y!=null&&!falling&&!$("home").classList.contains("hide")&&!$("home").classList.contains("out");if(tnl)tnl.style.display="none";
+ if(onHome){var hs=$("hsp").getBoundingClientRect();if(hs.height>40){tnl.style.display="";var want=((hs.top+hs.bottom)/2-8)/PX+3,d=want-TROPHY_Y;$("trn").style.top=Math.round((TROPHY_Y+18.5)*PX+Math.max(0,_off)-6)+"px";if(Math.abs(d)>.6){cam=camT=Math.max(TOP-900,Math.min(TOP,cam+d/((H-2)/520)*.9))}}}
  _p=(H-2)/520;_y0=Math.round((H-2)*.62)+1;var ex=scn(cam)*_p,fl=Math.floor(ex),off=Math.round((ex-fl)*PX);_cs=fl/_p;if(off!==_off){_off=off;cv.style.transform=off?"translate3d(0,"+off+"px,0)":"translate3d(0,0,0)"}
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle="#0a3d57";g.fillRect(0,0,W,H);
  g.save();if(shake>.3)g.translate(Math.round((Math.random()-.5)*shake/PX),Math.round((Math.random()-.5)*shake/PX));

@@ -90,7 +90,7 @@ await p.click("#shr"); ok(await p.evaluate(() => S.noshare === true), "answer sh
 ok((await p.$$("#cab>div")).length === 7 && (await p.$$("#cab .tic")).length === 7, "trophy cabinet shows all seven trophies");
 await p.click("#mc"); await p.waitForTimeout(300);
 // winning a trophy: it shows in the cabinet
-await p.evaluate(() => { S.cab = { "The Stanley Cup": 2 }; save(); }); await p.click("#st"); await p.waitForSelector("#cab");
+await p.evaluate(() => { S.cab = { "The Barrel": 2 }; save(); }); await p.click("#st"); await p.waitForSelector("#cab");
 ok((await p.$$("#cab .got")).length === 1 && /×2/.test(await p.textContent("#cab")), "a won trophy shows in colour with how many times");
 await p.screenshot({ path: SHOTS + "cabinet.png" }); await p.click("#mc"); await p.waitForTimeout(300);
 // a missed day resets the streak
