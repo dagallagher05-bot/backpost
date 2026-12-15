@@ -24,6 +24,7 @@ for (const [name, dev] of SIZES) {
   await p.click("#play"); await p.waitForSelector("#ask:not(.hide)", { timeout: 20000 }); await p.waitForTimeout(400);
   const q = await p.evaluate(() => { const r = (id) => document.getElementById(id).getBoundingClientRect(); const i = r("in"), g = r("go"), s = r("skip"); return { inp: i.bottom <= innerHeight && i.width > 150, go: g.bottom <= innerHeight, skip: s.bottom <= innerHeight + 1, over: document.documentElement.scrollWidth > innerWidth + 1 }; });
   ok(q.inp && q.go && q.skip && !q.over, `${name}: question, answer box and buttons fit ${JSON.stringify(q)}`);
+  ok(!(await p.evaluate(() => [...document.querySelectorAll('img[alt*="Gaffer"]')].some((i) => { const r = i.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(i.closest(".ov") || i).display !== "none" && !i.closest(".hide"); }))), `${name}: the Gaffer stays off the question screen`);
   await p.screenshot({ path: SHOTS + `question-${name}.png` });
   await p.context().close();
 }
@@ -54,6 +55,8 @@ const expect = plan.reduce((a, t, i) => a + (t && by[ids[i]].a[t] ? t : 0), 0);
 ok(d.score === expect && d.hist === expect, `score ${d.score} = ${expect}`);
 ok(d.streak === 4 && d.played === 4, "streak carried on from yesterday (3 -> 4)");
 ok(d.log === 7, "Scout logged 7 questions");
+ok(await p.evaluate(() => { const i = document.querySelector("#res .gv img"); return !!i && i.complete && i.naturalWidth > 0; }), "the Gaffer gives his verdict on the results screen");
+ok(await p.evaluate(() => { const i = document.querySelector("#hgaf img"); return !!i && i.naturalWidth > 0; }), "the Gaffer is on the home screen");
 await p.waitForTimeout(1500);
 await p.screenshot({ path: SHOTS + "results.png", fullPage: false });
 // sharing

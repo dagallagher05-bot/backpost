@@ -261,7 +261,7 @@ input{font-weight:600;letter-spacing:.5px}
 .cl span{font:700 10px var(--disp);letter-spacing:1px}
 .cl.ok{color:#fff}.cl.ok span{color:#4ccf7a}
 .cl.on{background:var(--gold);color:#101820;border-color:var(--gold)}
-@media (max-height:740px){#home{top:max(5vh,calc(env(safe-area-inset-top,0px) + 12px))!important}#home .lg{width:48px;height:48px;margin-bottom:2px}#home>p.pnl:first-of-type{font-size:17px!important;margin:12px 0 6px!important}#home #hd{margin-bottom:10px!important}#home button{margin-top:9px;padding:11px 14px}}
+@media (max-height:740px){#home{top:max(5vh,calc(env(safe-area-inset-top,0px) + 12px))!important}#home .lg{width:48px;height:48px;margin-bottom:2px}#hgaf .bub{font-size:16px!important}#hgaf{margin:10px 0 6px!important}#hgaf img{width:60px;height:60px}#home #hd{margin-bottom:10px!important}#home button{margin-top:9px;padding:11px 14px}}
 button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 0!important;padding:7px 12px!important;font:600 16px var(--body)!important;text-transform:none!important;letter-spacing:0!important}
 #msg{color:#ffb4a8}
 .sco h3{font:700 13px var(--disp);letter-spacing:1px;color:var(--gold);margin:16px 0 6px}.sco .arch{font:700 20px var(--disp);text-align:center;margin:6px 0 2px}.sco .sub{text-align:center;opacity:.8;margin:0 0 6px;font-size:15px}
@@ -272,9 +272,13 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 .lgt{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}.lgt td{padding:7px 4px;border-bottom:1px solid rgba(255,255,255,.08)}.lgt td:first-child{width:28px;opacity:.7}.lgt td:last-child{text-align:right;font-weight:700;white-space:nowrap}.lgt tr.me td{color:var(--gold)}.lgt .yet{opacity:.55;font-weight:400}
 .tabs{display:flex;gap:6px;margin:8px 0}.tabs button{flex:1;margin:0;padding:8px}.tabs button[aria-selected=true]{background:var(--gold)!important;color:#000!important}
 .lgl{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left}.lgcode{font:700 20px var(--disp);letter-spacing:3px;color:var(--gold)}.note{font-size:14px;opacity:.8}
-@media (max-height:500px){#home{top:6px!important;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}#home .lg{width:30px!important;height:30px!important;margin:0!important}#home .wm{font-size:38px!important;margin:2px 0 4px!important}#home>p.pnl:first-of-type{display:none}#home #hd{margin:0 0 8px!important}
+@media (max-height:500px){#home{top:6px!important;bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}#home .lg{width:30px!important;height:30px!important;margin:0!important}#home .wm{font-size:38px!important;margin:2px 0 4px!important}#hgaf{display:none!important}#home #hd{margin:0 0 8px!important}
 #ask,#rev{top:50px!important;bottom:0;overflow-y:auto}#ask .box{padding:10px 14px!important}#ask .q{font-size:19px!important;margin:6px 0!important;line-height:1.25!important}#ask .tag{margin:0!important}#ask input{padding:8px!important}#ask #msg{min-height:0!important;margin:4px 0!important}#ask #go{margin-top:2px!important;padding:10px!important}}
 .wel{padding-left:22px;margin:10px 0;text-align:left}.wel li{margin:0 0 8px;font-size:16px;line-height:1.35}
+.gaf{display:flex;align-items:center;gap:10px;max-width:380px;width:100%;margin:14px 0 8px}.gaf img{flex:none;width:72px;height:72px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.45))}
+.bub{flex:1;margin:0;font-size:17px;line-height:1.35;text-align:left;position:relative}.bub:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:rgba(255,255,255,.22)}
+.gv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;text-align:left}.gv img{flex:none;width:76px;height:76px}.gv p{margin:0;font-size:16px;line-height:1.35}.gv small{display:block;font:700 10px var(--disp);letter-spacing:1px;color:var(--gold);margin-bottom:3px}
+.ghd{display:flex;align-items:center;gap:10px}.ghd img{width:56px;height:56px;flex:none}
 </style>
 </head>
 <body>
@@ -286,7 +290,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 <div id="home" class="ov" style="top:12vh">
  <canvas class="lg" id="logo" width="16" height="16" data-e="⚽"></canvas>
  <h1 class="wm">BACK POST<u></u></h1>
- <p class="pnl" style="font-size:19px;max-width:340px;text-align:center;margin:16px 0 8px">Seven prompts a day, same for everyone. Rare answers take you higher. Obvious ones barely count.</p>
+ <div class="gaf" id="hgaf"><img class="gfh" alt="The Gaffer" width="72" height="72"><p class="pnl bub">Seven prompts a day, same for everyone. Rare answers take you higher. Obvious ones barely count.</p></div>
  <p id="hd" class="pnl" style="margin:0 0 14px;font-size:16px;padding:6px 12px"></p>
  <div style="max-width:320px;width:100%">
   <button id="play">Kick off</button>
@@ -316,6 +320,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 var $=function(i){return document.getElementById(i)},KEY="backpost-v1";
 var IC={10:"🚩",25:"🎾",45:"⛳",70:"🏀",100:"🥊",150:"🥅",0:"🟥"};
 var TN={10:["OFFSIDE","#c3d2e0","⬜"],25:["DEUCE","#4ccf7a","🟩"],45:["BIRDIE","#4aa8ff","🟦"],70:["SLAM DUNK","#ff7a3a","🟧"],100:["KNOCKOUT","#ffd23f","🟨"],150:["BACK POST","#e07bff","🟪"]};
+var GAF={h:"/gaffer/head.webp",n:"/gaffer/notebook.webp"};
 var ENV=["The Pitch","The Pool","The Track","The Courts","The Course","The Rink","The Arena","The Stadium","The Summit"],ENL=["F","P","T","C","G","R","A","S","★"];
 // Questions come from the server each day (see /api/day). Answers never reach the browser.
 var DATA={q:[],s:[]},Q=DATA.q,SCHED=DATA.s||[];
@@ -1087,13 +1092,16 @@ function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.redu
  cl=ch?(sc>ch.score?"You beat your friend's "+ch.score+" by "+(sc-ch.score)+".":sc===ch.score?"Level with your friend on "+ch.score+".":(ch.score-sc)+" short of your friend's "+ch.score+"."):"";
  var ctxt="I got "+sc+" on today's BACK POST. Beat it.\nMy code: BP"+DK+"-"+sc+"\nhttps://backpost.io/?s=ch";
  cam=camT=Math.min(m,TOP);explore=true;$("envn").classList.add("hide");setProg(m);show(["res"]);
- $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share score</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+(API?'<button class="g" id="lgr">'+(S.leagues.length?'League tables':'Start a league with friends')+'</button>':'')+''+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
+ $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+'<div class="gv"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="76" height="76"><p><small>THE GAFFER</small>'+gafLine(sc,ok.length)+'</p></div>'+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share score</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+(API?'<button class="g" id="lgr">'+(S.leagues.length?'League tables':'Start a league with friends')+'</button>':'')+''+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
  $("chb").onclick=async function(){var b=$("chb");ev("challenge");try{if(navigator.share){await navigator.share({text:ctxt});b.textContent="Challenge sent"}else{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}catch(e2){b.textContent="Couldn't copy here"}}};
  $("shp").onclick=function(){shareModal(r,sc,m,env,ok,ob,txt)};
  $("shb").onclick=async function(){var b=$("shb");ev("share_text");try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e2){shareModal(r,sc,m,env,ok,ob,txt)}}};
  var ax=$("a2x");if(ax)ax.onclick=function(){S.a2hs=1;save();var t=$("a2t");if(t)t.remove()};
  (function(){var e=document.querySelector("#res .big");if(!e||RM)return;var t0=performance.now(),sm=e.querySelector("small"),sh=sm?sm.outerHTML:"";(function f(t){var k=Math.min(1,(t-t0)/900),v=Math.round(sc*(1-Math.pow(1-k,3)));e.innerHTML=v+sh;if(k<1)requestAnimationFrame(f)})(t0)})();
  $("hm").onclick=home;if($("lgr"))$("lgr").onclick=function(){S.leagues.length===1?lgBoard(0,"today"):leagues()};if($("rpl"))$("rpl").onclick=replay;cd();clearInterval(window.cdI);window.cdI=setInterval(cd,1000)}
+// The Gaffer's verdict on today's game (never mentions answers)
+function gafLine(sc,ok){if(!ok)return"Nil points. We'll be talking about this in the dressing room.";
+ return sc<100?"Long way back from here. Same time tomorrow, and bring your boots.":sc<200?"You're on the bench. Show me something rare tomorrow.":sc<300?"Decent shift. Now stop giving me the obvious ones.":sc<400?"That's a captain's performance. I'm writing your name down.":sc<500?"Now we're talking. That's going in the notebook.":sc<600?"Some of those I had to look up myself.":sc<800?"Forty years in this game. Never seen the like.":"Top of the mountain. Take a bow, then do it all again tomorrow."}
 // Share card
 function a2hsTip(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),standalone=window.navigator.standalone||matchMedia("(display-mode: standalone)").matches;
  if(!ios||standalone||S.a2hs||!ONLINE)return"";ev("a2hs_shown");return'<div id="a2t" class="cdp" style="display:block;text-align:left;line-height:1.35"><b style="font:700 12px var(--disp);color:var(--gold)">KEEP YOUR STREAK SAFE</b><br>Tap the Share button in Safari, then <b>Add to Home Screen</b>. iPhones can wipe saved progress for websites after a week away.<br><button class="s" id="a2x" style="margin:4px 0 0;padding:0">Got it</button></div>'}
@@ -1172,7 +1180,7 @@ function scout(){var L=(S.log||[]).filter(function(x){return x&&x.s}),n=L.length
  function cap(w){if(/^(GAA|MMA|NFL|NBA|F1)$/.test(w))return w;return w.toLowerCase().replace(/(^|[\s&])\w/g,function(c){return c.toUpperCase()})}
  L.forEach(function(x){var g=SG[x.s]||x.s;G[g]=G[g]||{q:0,p:0,h:0};G[g].q++;G[g].p+=x.p;if(x.p)G[g].h++;var t=x.t==="history"?"History":"General";T[t]=T[t]||{q:0,p:0,h:0};T[t].q++;T[t].p+=x.p;if(x.p)T[t].h++;tot+=x.p;if(x.p)hit++});
  var rows=Object.keys(G).map(function(k){var g=G[k];return{k:k,q:g.q,avg:g.p/g.q,hr:g.h/g.q}}),min=n>=35?3:2,ranked=rows.filter(function(r){return r.q>=min}).sort(function(a,b){return b.avg-a.avg||b.q-a.q});
- var h='<div class="sco"><b>Your Scout</b>';
+ var h='<div class="sco"><div class="ghd"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="56" height="56"><div><b>Your Scout</b><p class="note" style="margin:2px 0 0">The Gaffer\'s notes on you</p></div></div>';
  if(!n){modal(h+'<p class="sub" style="margin-top:12px">Play today\'s seven and your Scout starts building a picture of what you know.</p></div>');return}
  var best=ranked[0],arch=n<21?"Still being scouted":(best&&best.avg>=20&&ranked.length>2&&best.avg>ranked[ranked.length-1].avg*1.6?ARCH[best.k]||"The "+cap(best.k)+" Specialist":"The All-Rounder");
  var games=Object.keys(S.hist||{}).length,rar=hit?Math.round(tot/hit):0;
@@ -1269,8 +1277,9 @@ var UNI=ONLINE?null:buildUniverse(Q);
 emo($("logo"),$("logo").dataset.e);
 // First visit: a short welcome before the first game
 function welcome(){S.intro=1;save();
- modal('<b>Welcome to BACK POST</b><ol class="wel"><li><b>Seven sports questions a day.</b> Same for everyone, 25 seconds each.</li><li><b>Any right answer counts,</b> but the rarer it is, the more points you get: an answer everyone thinks of scores 10, one almost nobody finds scores 150.</li><li><b>Climb from the pitch to the summit.</b> Every point is 10 metres.</li></ol><p class="note">Wrong guesses cost nothing, and spelling is forgiving. New questions every midnight (UK and Irish time).</p><button id="wk">Kick off</button><button class="g" id="wr">Full rules</button>');
+ modal('<div class="ghd"><img src="'+GAF.h+'" alt="The Gaffer" width="56" height="56"><div><b>Welcome to BACK POST</b><p class="note" style="margin:2px 0 0">I\'m the Gaffer. Here\'s how it works.</p></div></div><ol class="wel"><li><b>Seven sports questions a day.</b> Same for everyone, 25 seconds each.</li><li><b>Any right answer counts,</b> but the rarer it is, the more points you get: an answer everyone thinks of scores 10, one almost nobody finds scores 150.</li><li><b>Climb from the pitch to the summit.</b> Every point is 10 metres.</li></ol><p class="note">Wrong guesses cost nothing, and spelling is forgiving. New questions every midnight (UK and Irish time).</p><button id="wk">Kick off</button><button class="g" id="wr">Full rules</button>');
  $("wk").onclick=function(){home();setTimeout(function(){$("play").click()},160)};$("wr").onclick=function(){$("how").click()}}
+document.querySelectorAll("img.gfh").forEach(function(i){i.src=GAF.h});
 home();loadDay();
 if(!S.intro&&!(S.stats&&S.stats.played)&&!S.cur&&!/[?&]join=|#lt=/.test(location.href))setTimeout(welcome,650);
 </script>

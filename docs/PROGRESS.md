@@ -57,3 +57,8 @@ Branch: `launch-prep` (local only, not pushed). Started 14 Dec 2026, 23:10.
 
 ## Final run (15 Dec 2026, just after midnight, on the first real scheduled day)
 npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game browser 39: all passed. Committed on local branch `launch-prep`; nothing pushed or deployed.
+
+## P2 The Gaffer (assets arrived 15 Dec, 00:11)
+- Images: `public/gaffer/head.webp` and `notebook.webp` (256 px, about 22 KB each, cropped and scaled from the supplied files; originals and 1024 px copies kept in `brand/`, not served).
+- Home: the Gaffer's head next to the tagline, now his speech bubble. Welcome card: "I'm the Gaffer". Results: the Gaffer with his notebook gives a verdict that depends on your score (never mentions an answer). Scout: "The Gaffer's notes on you".
+- Never on the question or answer screens (now an automated check on all 6 screen sizes). Hidden on very short landscape screens to keep the buttons visible.
