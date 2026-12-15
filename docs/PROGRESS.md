@@ -73,3 +73,12 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Home now: Kick off, then two buttons (Leagues, Stats). "Got a friend's challenge code?" removed (share links set the challenge automatically). How to play stays as the small link at the bottom and in the welcome card.
 - Stats and Scout merged into one Stats screen: played/best/streak/7-day average and last 7 days, then the Gaffer's scout report, then the answer sharing switch.
 - Tests: game browser 51/51, leagues 13/13.
+
+## Overnight polish (15 Dec, 01:00-01:30)
+- Questions:
+  - Found 4 near-identical questions within the new month (NBA 30,000 points twice, Europe Ryder Cup captains twice, English Test grounds twice, Wimbledon women twice). Replaced the later copy with new questions: men's Cricket World Cup winners (9 Jan), international sports governing bodies (18 Jan), international cricket grounds outside England (26 Jan), Masters winners more than once (27 Jan). Day mix rules still hold.
+  - Three questions asked about "current" 2025-26 league members although they run in January 2027; reworded to "played in ... 2025-26".
+  - Backup bank: 16 new evergreen questions (cricket kit, baseball pitches, gymnastics apparatus, punches, cycling events, racing terms, ice hockey terms, snooker nicknames, golf events, skateboarding, surfing, rowing, rugby league positions, ways to score in American football, tennis surfaces, court sports). Now 29 backups.
+- Game: the small print each question already had ("Up to 2026", "Men's", "2025-26 season") was never shown to players; it now appears under the question in a small line, so it's clear what counts.
+- Welcome card: the extra Close button is now a quiet "Not now" so Kick off is the one obvious choice.
+- Tests: answer checks 13,453, days 56, rarity 6, API 68, game browser 51, leagues 13. All passing.

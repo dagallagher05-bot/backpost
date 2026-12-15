@@ -279,6 +279,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 .bub{flex:1;margin:0;font-size:17px;line-height:1.35;text-align:left;position:relative}.bub:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:rgba(255,255,255,.22)}
 .gv{display:flex;align-items:center;gap:10px;margin:10px 0 4px;text-align:left}.gv img{flex:none;width:76px;height:76px}.gv p{margin:0;font-size:16px;line-height:1.35}.gv small{display:block;font:700 10px var(--disp);letter-spacing:1px;color:var(--gold);margin-bottom:3px}
 .ghd{display:flex;align-items:center;gap:10px}.ghd img{width:56px;height:56px;flex:none}
+.qc{margin:-8px 0 12px;font-size:15px;opacity:.7;letter-spacing:.3px}
 </style>
 </head>
 <body>
@@ -303,7 +304,7 @@ button.dym{display:inline-block!important;width:auto!important;margin:6px 6px 0 
 <div id="ask" class="ov hide" style="top:11vh">
  <div class="box">
   <div class="tag"><canvas id="ti" width="16" height="16"></canvas><span id="tg"></span></div>
-  <p class="q" id="q"></p>
+  <p class="q" id="q"></p><p class="qc" id="qc"></p>
   <div class="tm"><b id="tb"></b></div>
   <input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer" aria-label="Your answer">
   <p id="msg" aria-live="polite"></p><button id="go">Submit</button>
@@ -1038,7 +1039,7 @@ function home(){cam=camT=TOP;explore=true;falling=false;$("envn").classList.add(
  var s=S.stats;$("stk").textContent=s.streak?"Streak: "+s.streak+(s.streak>1?" days":" day"):"";
  $("play").textContent=S.done&&S.done.day===day?"See today’s result":S.cur&&S.cur.res.length?"Resume":"Kick off"}
 function ask(){var i=S.cur.res.length;if(i>=7)return finish();busy=false;ff=false;explore=false;$("envn").classList.add("hide");tries=[];$("msg").textContent="";cam=metres();setProg(cam);show(["ask","top"]);
- qnSet(i);setSc(metres()/10,true);$("ds").textContent=Math.round(cam).toLocaleString("en-GB")+" m";var sp=sportOf(ord[i]);emo($("ti"),sp[1]);$("tg").textContent=sp[2];$("q").textContent=ord[i].q;$("in").value="";$("in").disabled=false;
+ qnSet(i);setSc(metres()/10,true);$("ds").textContent=Math.round(cam).toLocaleString("en-GB")+" m";var sp=sportOf(ord[i]);emo($("ti"),sp[1]);$("tg").textContent=sp[2];$("q").textContent=ord[i].q;var c=String(ord[i].cut||"").trim();if(/^to /i.test(c))c="Up "+c;$("qc").textContent=c?c.charAt(0).toUpperCase()+c.slice(1):"";$("qc").style.display=c?"":"none";$("in").value="";$("in").disabled=false;
  if(!S.cur.start){S.cur.start=Date.now();save()}
  tmOn=true;clearInterval(tick);tick=setInterval(function(){var l=25-(Date.now()-S.cur.start)/1000;if(l<=0)submit("",true)},150);
  if(matchMedia("(pointer:fine)").matches||true)$("in").focus()}
@@ -1282,7 +1283,7 @@ emo($("logo"),$("logo").dataset.e);
 // First visit: a short welcome before the first game
 function welcome(){S.intro=1;save();
  modal('<div class="ghd"><img src="'+GAF.h+'" alt="The Gaffer" width="56" height="56"><div><b>Welcome to BACK POST</b><p class="note" style="margin:2px 0 0">I\'m the Gaffer. Here\'s how it works.</p></div></div><ol class="wel"><li><b>Seven sports questions a day.</b> Same for everyone, 25 seconds each.</li><li><b>Any right answer counts,</b> but the rarer it is, the more points you get: an answer everyone thinks of scores 10, one almost nobody finds scores 150.</li><li><b>Climb from the pitch to the summit.</b> Every point is 10 metres.</li></ol><p class="note">Wrong guesses cost nothing, and spelling is forgiving. New questions every midnight (UK and Irish time).</p><button id="wk">Kick off</button><button class="g" id="wr">Full rules</button>');
- $("wk").onclick=function(){home();setTimeout(function(){$("play").click()},160)};$("wr").onclick=function(){$("how").click()}}
+ $("mc").className="g";$("mc").textContent="Not now";$("wk").onclick=function(){home();setTimeout(function(){$("play").click()},160)};$("wr").onclick=function(){$("how").click()}}
 document.querySelectorAll("img.gfh").forEach(function(i){i.src=GAF.h});
 (function(){var m=/[?&]c=BP(\d{4})-(\d{1,4})/.exec(location.search);if(!m)return;if(m[1]===DK){S.chal={dk:m[1],day:day,score:+m[2]};save()}try{history.replaceState(null,"",location.pathname+"?s=sh")}catch(e){}})();
 home();loadDay();
