@@ -64,6 +64,6 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Never on the question or answer screens (now an automated check on all 6 screen sizes). Hidden on very short landscape screens to keep the buttons visible.
 
 ## Share links with a Gaffer preview (15 Dec, 00:30)
-- Share and Challenge now send `https://backpost.io/r/MMDD-TTTTTTT` (date plus the tier of each answer; no answers). The Worker answers that link with a small page whose preview is a large Gaffer image (`public/og-share.png`, 1200x630), a title like "I scored 400 on BACK POST (15 Dec). Can you beat it?" and the coloured squares, then forwards to the game.
+- Share and Challenge now send `https://backpost.io/r/MMDD-TTTTTTT` (date plus the tier of each answer; no answers). The Worker answers that link with a small page whose preview is a large Gaffer image (`public/og-share.png`, 1200x630, dressing-room background), a title like "I scored 400 on BACK POST (15 Dec). Can you beat it?" and the coloured squares, then forwards to the game.
 - Opening the link sets the sharer's score as today's challenge, so the results screen says whether you beat them.
 - Score is worked out from the tiers, bad links give a 404 and echo nothing back. Tests: 6 more API checks, 2 more browser checks (all passing).
