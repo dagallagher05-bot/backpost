@@ -87,7 +87,7 @@ ok(after.done && after.streak === 4 && /result/i.test(after.btn), "progress and 
 await p.click("#st"); await p.waitForSelector("#shr");
 { const t = await p.textContent("#mod"); ok(/Your Stats/.test(t) && /scout report/i.test(t) && /played/.test(t), "Stats shows stats and the Gaffer's scout report together"); }
 await p.click("#shr"); ok(await p.evaluate(() => S.noshare === true), "answer sharing switch works"); await p.click("#shr");
-ok((await p.$$("#cab>div")).length === 5 && (await p.$$("#cab .tic")).length === 5, "trophy cabinet shows all five trophies");
+ok((await p.$$("#cab>div")).length === 7 && (await p.$$("#cab .tic")).length === 7, "trophy cabinet shows all seven trophies");
 await p.click("#mc"); await p.waitForTimeout(300);
 // winning a trophy: it shows in the cabinet
 await p.evaluate(() => { S.cab = { "The Stanley Cup": 2 }; save(); }); await p.click("#st"); await p.waitForSelector("#cab");
