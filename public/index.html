@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="BACK POST">
 <meta property="og:title" content="BACK POST: daily sports trivia">
 <meta property="og:description" content="A daily trivia game just for sport. Seven questions, and obvious answers barely count.">
-<meta property="og:image" content="https://backpost.io/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="BACK POST: a pixel-art trophy on a snowy summit with fireworks">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://backpost.io/og-icon.png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="The Gaffer, BACK POST's pixel-art football manager">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="BACK POST: daily sports trivia">
 <meta name="twitter:description" content="A daily trivia game just for sport. Seven questions, and obvious answers barely count.">
-<meta name="twitter:image" content="https://backpost.io/og-image.png">
+<meta name="twitter:image" content="https://backpost.io/og-icon.png">
 <meta name="theme-color" content="#0e1624">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="BACK POST">
@@ -1089,17 +1089,19 @@ function finish(){clearInterval(tick);var r=S.cur?S.cur.res:S.done.res,sc=r.redu
   var pb=pre.played>0&&sc>st.best;st.best=Math.max(st.best,sc);S.done={day:day,res:r,score:sc,pb:pb,pre:pre};S.hist=S.hist||{};S.hist[day]=sc;S.first=S.first||day;if(ONLINE)post("/api/finish",{first:S.first,lt:lgTokens()}).then(function(x){if(x&&S.done&&S.done.day===day){S.done.sent=1;save()}});S.cur=null;save();if(pb||sc>=500)burst("#ffd23f",90),tone(784,.5,"triangle",.08,.1),tone(1046,.6,"triangle",.08,.3)}
  var m=sc*10,env=ENV[envOf(Math.min(m,6999))],ok=r.filter(function(x){return x.p}),ob=ok.slice().sort(function(a,b){return b.p-a.p})[0],em=r.map(function(x){return x.p?TN[x.p][2]:"⬛"}).join(" ");
  var SL="https://backpost.io/r/"+DK+"-"+r.map(function(x){return Math.max(0,[0,10,25,45,70,100,150].indexOf(x.p))}).join("");
- var txt="BACK POST · "+DSH+"\n"+sc+"/1050 · "+m.toLocaleString("en-GB")+" m · "+env+"\n"+em+"\n"+(st.streak>1?st.streak+" day streak\n":"")+SL;
+ // Share message (the link itself shows the Gaffer's face as the preview)
+ var msg="I scored "+sc+" on today's BACK POST ("+DSH+")\n"+em+"\n"+(st.streak>1?st.streak+" day streak. ":"")+"Think you can beat me?";
+ var txt=msg+"\n"+SL;
  var qtxt=function(x,i){var q=(ord&&ord[x.id!=null?x.id:i])||{q:x.q||""};if(!q.q)return"";var t=q.q.replace(/^Name (a|an|one of the ten) /,"");return t.charAt(0).toUpperCase()+t.slice(1)},
  rows=r.map(function(x,i){return'<div class="row"><em>'+(i+1)+'</em><span class="ri">'+(x.p?IC[x.p]:"🟥")+'</span><span class="rt"><b class="an">'+(x.p?esc(x.n):"No answer")+'</b><small class="qq">'+esc(qtxt(x,i))+'</small></span><b class="bd" aria-label="'+(x.p?TN[x.p][0]+", "+x.p+" points":"missed")+'" style="color:'+(x.p?TN[x.p][1]:"#ff8a7a")+'">'+(x.p?"+"+x.p:"0")+"</b></div>"}).join("");
  var RK=[[100,"WARM-UP"],[200,"BENCH WARMER"],[300,"STARTER"],[400,"CAPTAIN"],[500,"LEGEND"],[600,"HALL OF FAMER"],[800,"GOAT"],[1e9,"BACK POST LEGEND"]],rk=RK.filter(function(z){return sc<z[0]})[0][1],ch=S.chal&&(S.chal.dk?S.chal.dk===DK&&S.chal.day===day:S.chal.dn===DN)?S.chal:null,
  cl=ch?(sc>ch.score?"You beat your friend's "+ch.score+" by "+(sc-ch.score)+".":sc===ch.score?"Level with your friend on "+ch.score+".":(ch.score-sc)+" short of your friend's "+ch.score+"."):"";
- var ctxt="I got "+sc+" on today's BACK POST. Beat it.\n"+SL;
+ var cmsg="I got "+sc+" on today's BACK POST. Beat it.",ctxt=cmsg+"\n"+SL;
  cam=camT=Math.min(m,TOP);explore=true;$("envn").classList.add("hide");setProg(m);show(["res"]);
  $("res").innerHTML='<div class="box rs"><div class="rk">'+rk+'</div><div class="big">'+sc+'<small style="font-size:.4em"> / 1050</small></div><div class="meter"><b style="width:'+Math.round(sc/10.5)+'%"></b></div><div class="sq">'+r.map(function(x){return'<i style="background:'+(x.p?TN[x.p][1]:"#3a4258")+'"></i>'}).join("")+'</div>'+(S.done&&S.done.pb?'<div class="pbk">NEW PERSONAL BEST</div>':'')+'<div class="chips"><div><span>'+m.toLocaleString("en-GB")+'</span>metres</div><div><span>'+ok.length+'/7</span>correct</div><div><span>'+st.streak+'</span>streak</div></div><p class="area">Reached <b>'+env+'</b>'+(ob?'. Rarest: <b>'+esc(ob.n)+'</b>':'')+'</p>'+'<div class="gv"><img src="'+GAF.n+'" alt="The Gaffer with his notebook" width="76" height="76"><p><small>THE GAFFER</small>'+gafLine(sc,ok.length)+'</p></div>'+(cl?'<div class="vs">'+cl+'</div>':'')+'<div class="btnrow"><button id="shb">Share score</button><button class="g" id="chb">Challenge</button></div><button class="s" id="shp" style="display:block;margin:4px auto 0">Share as a picture</button>'+(API?'<button class="g" id="lgr">'+(S.leagues.length?'League tables':'Start a league with friends')+'</button>':'')+''+a2hsTip()+'<h4 class="sh">Your answers</h4><div class="ans">'+rows+'</div><h4 class="sh">The climb</h4><div class="climb">'+climb(m)+'</div><div class="cdp"><span>NEXT QUESTIONS IN</span><b id="cd"></b></div><button class="s" id="hm">Back to home</button>'+(TEST?'<button class="g" id="rpl">Replay today (testing)</button>':'')+'</div>';
- $("chb").onclick=async function(){var b=$("chb");ev("challenge");try{if(navigator.share){await navigator.share({text:ctxt});b.textContent="Challenge sent"}else{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}catch(e2){b.textContent="Couldn't copy here"}}};
+ $("chb").onclick=async function(){var b=$("chb");ev("challenge");try{if(navigator.share){await navigator.share({title:"BACK POST",text:cmsg,url:SL});b.textContent="Challenge sent"}else{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(ctxt);b.textContent="Copied. Paste it to a friend"}catch(e2){b.textContent="Couldn't copy here"}}};
  $("shp").onclick=function(){shareModal(r,sc,m,env,ok,ob,txt)};
- $("shb").onclick=async function(){var b=$("shb");ev("share_text");try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e2){shareModal(r,sc,m,env,ok,ob,txt)}}};
+ $("shb").onclick=async function(){var b=$("shb");ev("share_text");try{if(navigator.share){await navigator.share({title:"BACK POST",text:msg,url:SL});return}await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e){if(e&&e.name==="AbortError")return;try{await navigator.clipboard.writeText(txt);b.textContent="Copied. Paste anywhere"}catch(e2){shareModal(r,sc,m,env,ok,ob,txt)}}};
  var ax=$("a2x");if(ax)ax.onclick=function(){S.a2hs=1;save();var t=$("a2t");if(t)t.remove()};
  (function(){var e=document.querySelector("#res .big");if(!e||RM)return;var t0=performance.now(),sm=e.querySelector("small"),sh=sm?sm.outerHTML:"";(function f(t){var k=Math.min(1,(t-t0)/900),v=Math.round(sc*(1-Math.pow(1-k,3)));e.innerHTML=v+sh;if(k<1)requestAnimationFrame(f)})(t0)})();
  $("hm").onclick=home;if($("lgr"))$("lgr").onclick=function(){S.leagues.length===1?lgBoard(0,"today"):leagues()};if($("rpl"))$("rpl").onclick=replay;cd();clearInterval(window.cdI);window.cdI=setInterval(cd,1000)}
@@ -1269,8 +1271,8 @@ function lgBoard(i,tab,fresh){var L=S.leagues[i];if(!L)return leagues();
    '<button class="g" id="lgdev">Use on another device</button><p id="lgm" role="status" class="note" style="min-height:20px"></p><button class="s" id="lglv">Leave league</button><button class="g" id="lgb">All leagues</button>');
   $("t1").onclick=function(){lgBoard(i,"today")};$("t2").onclick=function(){lgBoard(i,"week")};$("lgb").onclick=leagues;
   if($("lgrp"))$("lgrp").onclick=function(){lgRepost();setTimeout(function(){lgBoard(i,tab)},700)};
-  var txt="Join my BACK POST league \""+L.name+"\": "+link;
-  $("lgsh").onclick=async function(){ev("league_invite");try{if(navigator.share){await navigator.share({text:txt});return}await navigator.clipboard.writeText(txt);$("lgm").textContent="Invite copied. Paste it to your friends."}catch(e){if(e&&e.name==="AbortError")return;$("lgm").textContent="Couldn't copy here. The code is "+lgCode(L.code)+"."}};
+  var lmsg="Join my BACK POST league \""+L.name+"\". Seven sports questions a day, one table for all of us.",txt=lmsg+"\n"+link;
+  $("lgsh").onclick=async function(){ev("league_invite");try{if(navigator.share){await navigator.share({title:"BACK POST",text:lmsg,url:link});return}await navigator.clipboard.writeText(txt);$("lgm").textContent="Invite copied. Paste it to your friends."}catch(e){if(e&&e.name==="AbortError")return;$("lgm").textContent="Couldn't copy here. The code is "+lgCode(L.code)+"."}};
   $("lgdev").onclick=async function(){var u="https://backpost.io/#lt="+L.tok;try{await navigator.clipboard.writeText(u);$("lgm").textContent="Link copied. Open it on your other phone or computer. Keep it to yourself: anyone with it plays as you in this league."}catch(e){$("lgm").textContent="Couldn't copy here."}};
   $("lglv").onclick=function(){var b=$("lglv");if(!b.dataset.c){b.dataset.c=1;b.textContent="Tap again to leave "+L.name;return}
    lgPost("leave",{token:L.tok}).then(function(r){if(r.s===200||r.s===403){S.leagues.splice(i,1);save();leagues()}else $("lgm").textContent=lgErr(r)})};

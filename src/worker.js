@@ -221,7 +221,8 @@ async function health(env) {
 
 // ---- share links -------------------------------------------------------------
 // /r/MMDD-TTTTTTT  (T = tier of each answer, 0 = miss ... 6 = 150 points).
-// A small page with a big preview image (the Gaffer) for WhatsApp, iMessage, X etc.
+// A small page whose link preview is the Gaffer's face as a small square icon (like an
+// app's icon in a Revolut-style shared message) for WhatsApp, iMessage, X etc.
 // that sends people on to the game with the sharer's score as a challenge.
 // The score is worked out from the tiers, and nothing about the answers is in it.
 const TIER_PTS = [0, 10, 25, 45, 70, 100, 150], TIER_SQ = ["⬛", "⬜", "🟩", "🟦", "🟧", "🟨", "🟪"];
@@ -238,8 +239,8 @@ export function shareInfo(code) {
 function shareLink(url) {
   const i = shareInfo(url.pathname.slice(3).replace(/\/$/, ""));
   const go = i ? `/?s=sh&c=BP${i.dk}-${i.score}` : "/?s=sh";
-  const title = i ? `I scored ${i.score} on BACK POST (${i.date}). Can you beat it?` : "BACK POST: daily sports trivia";
-  const desc = i ? `${i.squares}  ${i.right}/7 right, reached ${i.area}. Seven sports questions a day; the rarer your answer, the more you score.` : "Seven sports questions a day. The rarer your right answer, the higher you climb.";
+  const title = i ? `I scored ${i.score} on BACK POST (${i.date})` : "BACK POST: daily sports trivia";
+  const desc = i ? `${i.squares} Can you beat it? Seven sports questions a day: the rarer your answer, the higher you climb.` : "Seven sports questions a day. The rarer your right answer, the higher you climb.";
   const e = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="robots" content="noindex">
@@ -247,9 +248,9 @@ function shareLink(url) {
 <meta property="og:type" content="website"><meta property="og:site_name" content="BACK POST">
 <meta property="og:url" content="https://backpost.io${e(url.pathname)}">
 <meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}">
-<meta property="og:image" content="https://backpost.io/og-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Gaffer, BACK POST's pixel-art manager, with his notebook: can you beat my score?">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(desc)}"><meta name="twitter:image" content="https://backpost.io/og-share.png">
+<meta property="og:image" content="https://backpost.io/og-icon.png"><meta property="og:image:width" content="600"><meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="The Gaffer, BACK POST's pixel-art football manager">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${e(title)}"><meta name="twitter:description" content="${e(desc)}"><meta name="twitter:image" content="https://backpost.io/og-icon.png">
 <meta http-equiv="refresh" content="0;url=${e(go)}"><link rel="canonical" href="https://backpost.io/">
 </head><body style="background:#0e1624;color:#fff;font:18px sans-serif;padding:24px"><p><a style="color:#ffd23f" href="${e(go)}">Play today's BACK POST</a></p></body></html>`;
   return new Response(html, { status: i ? 200 : 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });

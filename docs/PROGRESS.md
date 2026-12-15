@@ -82,3 +82,8 @@ npm test 12,873 + rarity 6 · days 56 · API 62 · leagues browser 13 · game br
 - Game: the small print each question already had ("Up to 2026", "Men's", "2025-26 season") was never shown to players; it now appears under the question in a small line, so it's clear what counts.
 - Welcome card: the extra Close button is now a quiet "Not now" so Kick off is the one obvious choice.
 - Tests: answer checks 13,453, days 56, rarity 6, API 68, game browser 51, leagues 13. All passing.
+
+## Revolut-style share (15 Dec, 10:30)
+- Share, Challenge and league invites now send a short message plus the link as a separate item, so WhatsApp/iMessage build a compact card with the Gaffer's face as the icon (`public/og-icon.png`, 600x600, yellow background). Share links (/r/...) and the main site use this icon; the large dressing-room image (`og-share.png`) and the old trophy image stay in the repo, unused, in case they're wanted again.
+- Message: "I scored 395 on today's BACK POST (15 Dec)", the coloured squares, streak, "Think you can beat me?", link.
+- Tests updated: API 68/68, game browser 47/47 (accessibility not run this time), leagues 13/13.

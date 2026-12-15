@@ -98,13 +98,13 @@ ok(bd2.j.rows.length === 2 && !bd2.j.rows.some((r) => r.name === "Bob"), "left m
 
 // ---- share links ----
 { const r = await fetch(BASE + "/r/1215-1234560", { redirect: "manual" }); const t = await r.text();
-  ok(r.status === 200 && t.includes("og-share.png") && t.includes("summary_large_image"), "share link page has the large Gaffer preview");
-  ok(t.includes("I scored 400 on BACK POST (15 Dec)") && t.includes("⬜🟩🟦🟧🟨🟪⬛"), "score worked out from the tiers, squares in the description");
+  ok(r.status === 200 && t.includes("og-icon.png") && t.includes('content="summary"'), "share link preview is the Gaffer's face as a square icon");
+  ok(t.includes("I scored 400 on BACK POST (15 Dec)") && t.includes("⬜🟩🟦🟧🟨🟪⬛ Can you beat it?"), "score worked out from the tiers, squares in the description");
   ok(t.includes("c=BP1215-400"), "share link passes the score on as a challenge");
   const bad = await fetch(BASE + "/r/%3Cscript%3Ealert(1)%3C%2Fscript%3E"); const bt = await bad.text();
   ok(bad.status === 404 && !bt.includes("<script>alert"), "bad share link: 404 and nothing echoed back");
   ok((await fetch(BASE + "/r/1399-1111111")).status === 404, "impossible date refused");
-  ok((await fetch(BASE + "/og-share.png")).status === 200, "preview image served"); }
+  ok((await fetch(BASE + "/og-icon.png")).status === 200, "preview icon served"); }
 
 console.log(`API tests: ${pass} passed, ${fails.length} failed`);
 for (const f of fails) console.log("  FAIL " + f);
